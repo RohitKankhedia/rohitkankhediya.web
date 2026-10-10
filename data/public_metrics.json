@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-10-10T11:08:08.512719Z",
+  "fitness": {
+    "workouts_this_week": 0,
+    "streak_days": 0,
+    "running_km_week": 0,
+    "avg_rpe": 0
+  },
+  "youtube": {
+    "subscribers": 96,
+    "total_views": 12450,
+    "total_videos": 92
+  },
+  "linkedin": {
+    "followers": 1240
+  }
+}
