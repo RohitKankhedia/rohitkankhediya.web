@@ -1,15 +1,18 @@
 {
-  "timestamp": "2026-10-10T11:08:08.512719Z",
-  "fitness": {
-    "workouts_this_week": 0,
-    "streak_days": 0,
-    "running_km_week": 0,
-    "avg_rpe": 0
-  },
+  "timestamp": "2026-12-02T12:47:00Z",
   "youtube": {
-    "subscribers": 96,
+    "channel_id": "UCMzSsYlStL_3QzDQJHFbx3g",
+    "handle": "@RohitRidesTejas",
+    "subscribers": 117,
     "total_views": 12450,
-    "total_videos": 92
+    "total_videos": 121,
+    "latest_video": {
+      "id": "SbdEZa4-w-k",
+      "title": "दिल्ली की भीड़ और प्रदूषण पर सच",
+      "published": "2026-12-02T10:36:22+00:00",
+      "url": "https://www.youtube.com/watch?v=SbdEZa4-w-k",
+      "thumbnail": "https://i.ytimg.com/vi/SbdEZa4-w-k/mqdefault.jpg"
+    }
   },
   "linkedin": {
     "followers": 1240

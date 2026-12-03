@@ -1,0 +1,29 @@
+# Rohit Kankhedia - Solutions Architect, AI Lead, Endurance Athlete & Motovlogger
+
+> High-reliability systems in enterprise AI, endurance training, and motovlogging.
+
+## Core Identity & Metrics
+- Role: Solutions Architect & AI Lead
+- Automation Projects Shipped: 50+
+- Production Solutions Delivered: 30+
+- Companies Consulted: 15+
+- Top Endorsed Skills: Generative AI (20), Cloud Architecture (18), System Design (15), Process Automation (14), Enterprise Architecture (12), Leadership (12), AI Strategy (10)
+- Daily Endurance Protocol: 5 KM daily run (~35-42.5 KM/week), daily yoga & mobility, 100+ meditation sessions
+- Creator Channel: Rohit Rides Tejas (@RohitRidesTejas) - 121 videos, 117 subscribers, 12.4K+ views, Suzuki V-Strom 250 SX ("Tejas"), 4K action camera & field audio rig
+
+## Architecture Blueprints
+1. Autonomous Enterprise Agentic Ops: Hybrid vector + BM25 RAG, schema guardrails, deterministic tool execution - 68% faster ticket & workflow resolution.
+2. Zero-Touch Workflow & Ops Mesh: Idempotent event queues, webhook deduplication, dead-letter recovery - 50+ production pipelines shipped.
+3. Cloud-Native Scale & AI Gateway: Edge auth, semantic caching, tiered model routing - 30+ systems in production.
+
+## Free Browser Tools (100% Client-Side, Zero Upload)
+- ATS Resume Scorer & Clean Reformatter: https://rohitkankhedia.github.io/rohitkankhediya.web/?tool=ats
+- Enterprise RAG & LLM Cost / Latency Planner: https://rohitkankhedia.github.io/rohitkankhediya.web/?tool=rag
+- High-Altitude Moto & 4K Rig Checklist: https://rohitkankhedia.github.io/rohitkankhediya.web/?tool=ride
+
+## Direct Links & URL Modes
+- AI & Consulting View: https://rohitkankhedia.github.io/rohitkankhediya.web/?mode=ai
+- Brand & Moto Sponsorship View: https://rohitkankhedia.github.io/rohitkankhediya.web/?mode=moto
+- LinkedIn: https://www.linkedin.com/in/rohitkankhedia/
+- YouTube: https://www.youtube.com/@RohitRidesTejas
+- Email: rohit_kankhedia@hotmail.com

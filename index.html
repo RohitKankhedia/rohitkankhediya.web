@@ -1,1438 +1,874 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="obsidian" data-lens="all">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rohit Kankhedia — Solutions Architect | Endurance Athlete | Motovlogger & Creator</title>
-<meta name="description" content="Rohit Kankhedia — Designing scalable AI architectures, pushing endurance boundaries, and capturing adventure journeys on the Suzuki V-Strom 250 SX (Tejas)." />
-<meta name="author" content="Rohit Kankhedia" />
-<meta property="og:title" content="Rohit Kankhedia — Solutions Architect | Endurance Athlete | Creator" />
-<meta property="og:description" content="Scalable AI architectures, daily 5KM runs, and adventure motovlogging on Tejas (Suzuki V-Strom 250 SX)." />
-<meta property="og:type" content="website" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Kankhedia — Visual Portfolio · AI Architect · Endurance · Tejas</title>
+  <meta name="description" content="Visual-first 2027 portfolio of Rohit Kankhedia: AI Systems Architecture, 5 KM daily endurance, and Rohit Rides Tejas. Machine-readable spec at /llms.txt." />
+  <meta name="theme-color" content="#08090c" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-<style>
-:root {
-    --bg: #0d1117;
-    --bg-soft: #0b0f16;
-    --surface: rgba(255, 255, 255, 0.04);
-    --surface-strong: rgba(255, 255, 255, 0.07);
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --text: #eef3f8;
-    --text-muted: #9aa7b4;
-    --cyan: #38bdf8;
-    --cyan-2: #0ea5e9;
-    --orange: #f97316;
-    --red: #ef4444;
-    --cyan-glow: rgba(56, 189, 248, 0.35);
-    --orange-glow: rgba(249, 115, 22, 0.35);
-    --radius: 22px;
-    --radius-sm: 14px;
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
-    --grad-text: linear-gradient(92deg, #38bdf8 0%, #7dd3fc 40%, #fb923c 100%);
-    --grad-btn: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
-    --grad-btn-o: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-    --shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rohit Kankhedia",
+    "jobTitle": "Solutions Architect & AI Lead",
+    "url": "https://rohitkankhedia.github.io/rohitkankhediya.web/",
+    "email": "mailto:rohit_kankhedia@hotmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/rohitkankhedia/",
+      "https://www.youtube.com/@RohitRidesTejas"
+    ],
+    "knowsAbout": ["Generative AI", "Cloud Architecture", "System Design", "Process Automation", "Enterprise Architecture"]
   }
+  </script>
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.65;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  ::selection { background: var(--cyan); color: #04121c; }
-
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: #1e2a38; border-radius: 20px; }
-  ::-webkit-scrollbar-thumb:hover { background: #2a3b4f; }
-
-  /* ---- Scroll progress ---- */
-  .progress {
-    position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 200;
-    background: var(--grad-text); box-shadow: 0 0 14px var(--cyan-glow);
-  }
-
-  /* ---- Noise + grid backdrop ---- */
-  .noise {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  }
-  .bg-grid {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 75%);
-  }
-
-  .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  .orb {
-    position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.30;
-  }
-  .orb-1 { width: 540px; height: 540px; top: -180px; left: -140px; background: var(--cyan-glow); animation: drift 24s ease-in-out infinite; }
-  .orb-2 { width: 480px; height: 480px; top: 26%; right: -200px; background: var(--orange-glow); animation: drift 28s ease-in-out infinite reverse; }
-  .orb-3 { width: 420px; height: 420px; bottom: -160px; left: 28%; background: rgba(56, 189, 248, 0.20); animation: drift 32s ease-in-out infinite; }
-  @keyframes drift {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(44px, -34px) scale(1.1); }
-  }
-
-  /* ---- Layout ---- */
-  .container { width: min(1180px, 92%); margin: 0 auto; position: relative; z-index: 1; }
-  .section { padding: 100px 0; position: relative; }
-  .section-head { max-width: 700px; margin-bottom: 54px; }
-  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 2.5px;
-    text-transform: uppercase; color: var(--cyan); font-weight: 500;
-    margin-bottom: 16px;
-  }
-  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--grad-text); }
-  .eyebrow.center::after { content: ""; width: 28px; height: 1px; background: var(--grad-text); }
-  .section-title { font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 44px); font-weight: 700; letter-spacing: -1px; line-height: 1.12; }
-  .section-sub { color: var(--text-muted); margin-top: 16px; font-size: 16px; }
-
-  .gradient-text {
-    background: var(--grad-text);
-    background-size: 200% auto;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmer 6s ease-in-out infinite;
-  }
-  @keyframes shimmer {
-    0%, 100% { background-position: 0% center; }
-    50% { background-position: 100% center; }
-  }
-
-  /* ---- Glass ---- */
-  .glass {
-    position: relative;
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: var(--shadow-card);
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-  }
-  .glass::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.06), transparent 45%);
-    opacity: 0; transition: opacity 0.35s ease;
-  }
-  .glass:hover::after { opacity: 1; }
-
-  /* ---- Buttons ---- */
-  .btn {
-    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    padding: 14px 26px; border-radius: 999px; font-family: var(--font-display);
-    font-weight: 600; font-size: 14.5px; text-decoration: none; cursor: pointer;
-    border: 1px solid transparent; transition: all 0.25s ease; white-space: nowrap;
-    overflow: hidden; letter-spacing: 0.2px;
-  }
-  .btn::after {
-    content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.45), transparent);
-    transform: skewX(-18deg); transition: left 0.5s ease;
-  }
-  .btn:hover::after { left: 125%; }
-  .btn-primary { background: var(--grad-btn); color: #04121c; box-shadow: 0 8px 30px -8px var(--cyan-glow); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 44px -8px var(--cyan-glow); }
-  .btn-orange { background: var(--grad-btn-o); color: #1c0c02; box-shadow: 0 8px 30px -8px var(--orange-glow); }
-  .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 14px 44px -8px var(--orange-glow); }
-  .btn-ghost { border-color: var(--border-strong); color: var(--text); background: rgba(255,255,255,0.03); }
-  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); box-shadow: 0 10px 30px -12px var(--cyan-glow); }
-
-  /* ---- Nav ---- */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(13, 17, 23, 0.55);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease, background 0.3s ease;
-  }
-  .nav.scrolled { border-bottom-color: var(--border); background: rgba(13, 17, 23, 0.8); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
-  .nav-logo { font-family: var(--font-display); font-weight: 700; font-size: 19px; text-decoration: none; color: var(--text); letter-spacing: -0.5px; }
-  .nav-logo span { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
-  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; position: relative; }
-  .nav-links li:not(:last-child) a::after {
-    content: ""; position: absolute; left: 0; bottom: -5px; width: 0%; height: 2px;
-    background: var(--grad-text); border-radius: 2px; transition: width 0.25s ease;
-  }
-  .nav-links li:not(:last-child) a:hover { color: var(--text); }
-  .nav-links li:not(:last-child) a:hover::after { width: 100%; }
-  .nav-right { display: flex; align-items: center; gap: 12px; }
-  .nav-cta {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 10px 20px; border-radius: 999px; font-family: var(--font-display);
-    font-weight: 600; font-size: 13.5px; text-decoration: none; white-space: nowrap;
-    color: #1c0c02; background: var(--grad-btn-o); border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 6px 22px -6px var(--orange-glow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .nav-cta:hover { color: #1c0c02; transform: translateY(-2px); box-shadow: 0 10px 30px -8px var(--orange-glow); }
-  .nav-cta::before { content: "✨"; margin-right: 7px; font-size: 13px; }
-  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; z-index: 110; }
-  .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  /* ---- Hero ---- */
-  .hero { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 64px; position: relative; }
-  .hero::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 80% 55% at 50% 12%, rgba(56,189,248,0.10), transparent 60%);
-  }
-  .hero-inner { text-align: center; max-width: 980px; margin: 0 auto; position: relative; }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 8px 16px; border-radius: 999px; font-size: 12.5px;
-    background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.28);
-    color: var(--text-muted); margin-bottom: 24px; font-weight: 500; letter-spacing: 0.3px;
-    box-shadow: inset 0 0 20px rgba(56,189,248,0.06);
-  }
-  .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .hero h1 { font-family: var(--font-display); font-size: clamp(42px, 7vw, 80px); font-weight: 700; line-height: 1.03; letter-spacing: -2.5px; }
-  .hero h1 .glow { display: inline-block; filter: drop-shadow(0 6px 40px rgba(56,189,248,0.35)); }
-  .hero-headline { font-family: var(--font-display); font-weight: 500; font-size: clamp(14px, 1.9vw, 18px); margin-top: 20px; color: var(--text); letter-spacing: 0.5px; }
-  .hero-headline .div { color: var(--cyan); margin: 0 10px; opacity: 0.6; }
-  .hero-sub { margin: 20px auto 0; font-size: 16.5px; color: var(--text-muted); max-width: 720px; }
-  .hero-sub strong { color: var(--text); font-weight: 600; background: linear-gradient(90deg, var(--cyan), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; justify-content: center; }
-
-  .snapshot { margin-top: 46px; padding: 26px 22px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; text-align: center; }
-  .snapshot .s-item { position: relative; }
-  .snapshot .s-item + .s-item::before { content: ""; position: absolute; left: -6px; top: 50%; transform: translateY(-50%); width: 1px; height: 64%; background: linear-gradient(180deg, transparent, var(--border-strong), transparent); }
-  .snapshot .n { font-family: var(--font-mono); font-weight: 700; font-size: clamp(17px, 2.2vw, 25px); line-height: 1.1; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .snapshot .n small { font-size: 13px; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; }
-  .snapshot .n.live { background: none; color: #f87171; -webkit-background-clip: initial; }
-  .snapshot .l { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 5px; }
-
-  /* ---- Marquee ---- */
-  .marquee { position: relative; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; overflow: hidden; background: rgba(255,255,255,0.015); }
-  .marquee-track { display: flex; gap: 48px; width: max-content; animation: marquee 30s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  .marquee-track span { font-family: var(--font-mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
-  .marquee-track .sep { color: var(--cyan); opacity: 0.7; }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-  /* ---- Metrics (bento) ---- */
-  .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .metric-card { padding: 30px; --glow: var(--cyan); }
-  .metric-card:hover { transform: translateY(-6px); border-color: var(--border-strong); box-shadow: 0 30px 70px -28px var(--glow); }
-  .metric-card .icon { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 20px; position: relative; overflow: hidden; }
-  .metric-card .icon.cyan { background: rgba(56, 189, 248, 0.12); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(56,189,248,0.35), 0 8px 24px -8px var(--cyan-glow); }
-  .metric-card .icon.orange { background: rgba(249, 115, 22, 0.12); color: var(--orange); box-shadow: inset 0 0 0 1px rgba(249,115,22,0.35), 0 8px 24px -8px var(--orange-glow); }
-  .metric-card .icon.blue { background: rgba(99, 179, 237, 0.12); color: #63b3ed; box-shadow: inset 0 0 0 1px rgba(99,179,237,0.35), 0 8px 24px -8px rgba(99,179,237,0.35); }
-  .metric-card .value { font-family: var(--font-mono); font-size: 46px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; }
-  .metric-card .value .counter { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .metric-card .value .suffix { font-size: 24px; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .metric-card .label { font-family: var(--font-display); font-weight: 600; margin-top: 12px; font-size: 16px; }
-  .metric-card .desc { color: var(--text-muted); font-size: 13.5px; margin-top: 8px; }
-
-  /* ---- Charts ---- */
-  .charts-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
-  .chart-card { padding: 30px; }
-  .chart-card:hover { border-color: var(--border-strong); }
-  .chart-card h3 { font-family: var(--font-display); font-size: 19px; margin-bottom: 4px; }
-  .chart-card .cap { color: var(--text-muted); font-size: 13.5px; margin-bottom: 20px; }
-  .chart-wrap { position: relative; height: 300px; }
-  .stat-rows { display: grid; gap: 12px; margin-top: 6px; }
-  .stat-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-radius: var(--radius-sm); background: var(--surface-strong); border: 1px solid var(--border); transition: border-color 0.25s, transform 0.25s; }
-  .stat-row:hover { border-color: var(--cyan); transform: translateX(4px); }
-  .stat-row .left { display: flex; align-items: center; gap: 12px; }
-  .stat-row .icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 17px; }
-  .stat-row .t { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; }
-  .stat-row .s { font-size: 12.5px; color: var(--text-muted); }
-  .stat-row .v { font-family: var(--font-mono); font-weight: 700; font-size: 18px; }
-  .stat-row .v small { font-weight: 400; color: var(--text-muted); font-size: 12px; }
-
-  .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .badge { padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: var(--surface-strong); border: 1px solid var(--border); color: var(--text-muted); }
-  .badge.cyan { color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.07); }
-  .badge.orange { color: var(--orange); border-color: rgba(249, 115, 22, 0.35); background: rgba(249, 115, 22, 0.07); }
-
-  /* ---- Pillars ---- */
-  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .pillar-card { padding: 32px; display: flex; flex-direction: column; }
-  .pillar-card:hover { transform: translateY(-7px); }
-  .pillar-card.p1 { --glow: var(--cyan-glow); }
-  .pillar-card.p2 { --glow: var(--orange-glow); }
-  .pillar-card.p3 { --glow: rgba(239,68,68,0.35); }
-  .pillar-card.p1:hover { border-color: rgba(56,189,248,0.5); box-shadow: 0 30px 70px -28px var(--cyan-glow); }
-  .pillar-card.p2:hover { border-color: rgba(249,115,22,0.5); box-shadow: 0 30px 70px -28px var(--orange-glow); }
-  .pillar-card.p3:hover { border-color: rgba(239,68,68,0.5); box-shadow: 0 30px 70px -28px rgba(239,68,68,0.35); }
-  .pillar-icon {
-    width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 22px;
-  }
-  .p1 .pillar-icon { background: rgba(56, 189, 248, 0.12); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(56,189,248,0.35); }
-  .p2 .pillar-icon { background: rgba(249, 115, 22, 0.12); color: var(--orange); box-shadow: inset 0 0 0 1px rgba(249,115,22,0.35); }
-  .p3 .pillar-icon { background: rgba(239, 68, 68, 0.12); color: #ef4444; box-shadow: inset 0 0 0 1px rgba(239,68,68,0.35); }
-  .pillar-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; color: var(--text-muted); text-transform: uppercase; }
-  .pillar-card h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-top: 10px; line-height: 1.25; }
-  .pillar-card p { color: var(--text-muted); font-size: 14px; margin-top: 12px; flex: 1; }
-  .pillar-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .pillar-tags span { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: var(--surface-strong); border: 1px solid var(--border); color: var(--text-muted); }
-  .pillar-link { margin-top: 20px; color: var(--cyan); text-decoration: none; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-  .pillar-card.p2 .pillar-link { color: var(--orange); }
-  .pillar-card.p3 .pillar-link { color: #ef4444; }
-  .pillar-link svg { width: 14px; height: 14px; transition: transform 0.2s; }
-  .pillar-card:hover .pillar-link svg { transform: translateX(5px); }
-
-  /* ---- YouTube ---- */
-  .yt-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: stretch; }
-  .yt-card { padding: 30px; }
-  .yt-card:hover { border-color: var(--border-strong); }
-  .yt-card .yt-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-  .yt-logo {
-    width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, #ef4444, #dc2626); display: grid; place-items: center; flex-shrink: 0;
-    box-shadow: 0 10px 30px -8px rgba(239, 68, 68, 0.5);
-  }
-  .yt-logo svg { width: 27px; height: 27px; fill: #fff; }
-  .yt-head h3 { font-family: var(--font-display); font-size: 20px; }
-  .yt-head .handle { color: var(--text-muted); font-size: 13px; }
-  .yt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .yt-stat { padding: 18px 12px; border-radius: var(--radius-sm); background: var(--surface-strong); border: 1px solid var(--border); text-align: center; transition: border-color 0.25s, transform 0.25s; }
-  .yt-stat:hover { border-color: rgba(239,68,68,0.4); transform: translateY(-2px); }
-  .yt-stat .n { font-family: var(--font-mono); font-weight: 700; font-size: 23px; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .yt-stat .l { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 3px; }
-  .latest-video {
-    display: flex; gap: 16px; padding: 16px; border-radius: var(--radius-sm);
-    background: var(--surface-strong); border: 1px solid var(--border);
-    margin-top: 20px; text-decoration: none; color: var(--text); transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-  }
-  .latest-video:hover { border-color: rgba(239,68,68,0.5); transform: translateY(-3px); box-shadow: 0 18px 44px -20px rgba(239,68,68,0.35); }
-  .latest-thumb {
-    width: 132px; height: 74px; border-radius: 12px; background: linear-gradient(135deg, #1f2937, #111827);
-    flex-shrink: 0; display: grid; place-items: center; overflow: hidden; position: relative;
-  }
-  .latest-thumb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(0,0,0,0.35)); }
-  .latest-thumb svg { width: 26px; height: 26px; fill: #ef4444; z-index: 1; }
-  .latest-thumb img { width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-  .latest-info { flex: 1; }
-  .latest-info .tag { font-size: 11px; color: #ef4444; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
-  .latest-info h4 { font-size: 14.5px; font-weight: 600; margin-top: 5px; line-height: 1.4; }
-  .latest-info .meta { font-size: 12.5px; color: var(--text-muted); margin-top: 7px; }
-
-  .yt-cta { margin-top: 20px; }
-  .yt-live-status { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); letter-spacing: 0.4px; }
-
-  .ride-card { padding: 28px; text-align: center; position: relative; overflow: hidden; }
-  .ride-card::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 0%, var(--orange-glow), transparent 55%);
-    opacity: 0.45;
-  }
-  .ride-badge { font-family: var(--font-display); font-weight: 700; font-size: 21px; margin-top: 6px; }
-  .ride-badge small { display: block; color: var(--text-muted); font-weight: 400; font-size: 13px; margin-top: 4px; }
-  .ride-card p { color: var(--text-muted); font-size: 14px; margin-top: 8px; position: relative; }
-  .ride-svg { width: 100%; margin: 6px 0; position: relative; }
-  .ride-svg svg { width: 100%; height: auto; }
-  .ride-media { width: 100%; margin: 6px 0; position: relative; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
-  .ride-media img { width: 100%; display: block; aspect-ratio: 16 / 7; object-fit: cover; }
-
-  /* ---- Contact ---- */
-  .cta-section { position: relative; }
-  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: stretch; }
-  .contact-card { padding: 36px; }
-  .contact-card:hover, .form-card:hover { border-color: var(--border-strong); }
-  .contact-card h3 { font-family: var(--font-display); font-size: 23px; margin-bottom: 10px; }
-  .contact-card p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 22px; }
-  .purpose-list { display: grid; gap: 12px; }
-  .purpose { display: flex; align-items: center; gap: 13px; padding: 15px; border-radius: var(--radius-sm); background: var(--surface-strong); border: 1px solid var(--border); font-size: 14px; transition: border-color 0.25s, transform 0.25s; }
-  .purpose:hover { border-color: var(--cyan); transform: translateX(4px); }
-  .purpose .check { width: 26px; height: 26px; border-radius: 50%; background: rgba(56,189,248,0.14); color: var(--cyan); display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(56,189,248,0.35); }
-  .purpose .check svg { width: 13px; height: 13px; }
-  .direct-links { display: flex; flex-direction: column; gap: 11px; margin-top: 20px; }
-  .direct-link { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-size: 14px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-strong); border: 1px solid var(--border); transition: border-color 0.25s, transform 0.25s; }
-  .direct-link:hover { border-color: var(--cyan); transform: translateX(4px); }
-  .direct-link svg { width: 17px; height: 17px; color: var(--cyan); }
-
-  .form-card { padding: 36px; }
-  .form-card h3 { font-family: var(--font-display); font-size: 23px; margin-bottom: 6px; }
-  .form-card .form-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 26px; }
-  .form-group { margin-bottom: 18px; }
-  .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 9px; font-family: var(--font-mono); }
-  .form-group input, .form-group select, .form-group textarea {
-    width: 100%; padding: 14px 16px; border-radius: var(--radius-sm); color: var(--text);
-    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); font-family: var(--font-body); font-size: 14.5px;
-    transition: border-color 0.25s, box-shadow 0.25s; outline: none;
-  }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
-  }
-  .form-group select { appearance: none; }
-  .form-group select option { background: var(--bg); color: var(--text); }
-  .form-group textarea { resize: vertical; min-height: 112px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-status { margin-top: 14px; font-size: 14px; min-height: 22px; font-family: var(--font-mono); font-size: 12.5px; }
-  .form-status.ok { color: var(--cyan); }
-  .form-status.err { color: var(--orange); }
-
-  /* ---- Footer ---- */
-  footer { border-top: 1px solid var(--border); padding: 40px 0 48px; position: relative; }
-  footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--cyan-glow), var(--orange-glow), transparent); }
-  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-  .footer-brand { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
-  .footer-brand span { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .footer-social { display: flex; gap: 12px; }
-  .footer-social a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--text-muted); border: 1px solid var(--border); background: var(--surface-strong); transition: all 0.25s; }
-  .footer-social a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); box-shadow: 0 10px 24px -12px var(--cyan-glow); }
-  .footer-social svg { width: 16px; height: 16px; }
-  .footer-note { color: var(--text-muted); font-size: 13px; }
-
-  /* ---- Reveal animation ---- */
-  html:not(.js) .reveal { opacity: 1; transform: none; }
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .delay-1 { transition-delay: 0.08s; }
-  .delay-2 { transition-delay: 0.16s; }
-  .delay-3 { transition-delay: 0.24s; }
-  .delay-4 { transition-delay: 0.32s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* ---- Floating CTA ---- */
-  .float-cta {
-    position: fixed; right: 22px; bottom: 22px; z-index: 90;
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 22px; border-radius: 999px; text-decoration: none;
-    background: var(--grad-btn); color: #04121c; font-family: var(--font-display); font-weight: 600; font-size: 14.5px;
-    box-shadow: 0 14px 40px -10px var(--cyan-glow); border: 1px solid rgba(255,255,255,0.18);
-    transform: translateY(140%); opacity: 0; transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.35s ease;
-  }
-  .float-cta.show { transform: translateY(0); opacity: 1; }
-  .float-cta:hover { transform: translateY(-3px); box-shadow: 0 18px 50px -10px var(--cyan-glow); }
-  .float-cta span { transition: transform 0.2s; }
-  .float-cta:hover span { transform: translateX(4px); }
-
-  /* ---- Photos: hero avatar / category photos ---- */
-  .hero-avatar {
-    width: 108px; height: 108px; border-radius: 50%; margin: 0 auto 22px; position: relative;
-    padding: 4px; background: linear-gradient(135deg, var(--cyan), #7dd3fc 45%, var(--orange));
-    box-shadow: 0 12px 40px -8px var(--cyan-glow);
-  }
-  .hero-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid var(--bg); display: block; background: #18202b; }
-  .hero-avatar .placeholder { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; background: #131b26; color: var(--cyan); border: 4px solid var(--bg); }
-  .hero-avatar .placeholder svg { width: 34px; height: 34px; opacity: 0.5; }
-
-  /* ---- LinkedIn section ---- */
-  .li-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; align-items: stretch; }
-  .li-card { padding: 32px; }
-  .li-card:hover { border-color: var(--border-strong); }
-  .li-profile-head { display: flex; gap: 18px; align-items: center; margin-bottom: 24px; }
-  .li-photo {
-    width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
-    border: 3px solid transparent; background: linear-gradient(135deg, var(--cyan), var(--orange)) padding-box, linear-gradient(135deg, var(--cyan), var(--orange)) border-box;
-    box-shadow: 0 10px 30px -8px var(--cyan-glow);
-  }
-  .li-photo-wrap { position: relative; flex-shrink: 0; }
-  .li-photo-wrap .placeholder { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #131b26; border: 1px solid var(--border); color: var(--text-muted); }
-  .li-photo-wrap .placeholder svg { width: 30px; height: 30px; opacity: 0.5; }
-  .li-profile-head h3 { font-family: var(--font-display); font-size: 21px; }
-  .li-profile-head .li-title { color: var(--text-muted); font-size: 13.5px; margin-top: 4px; }
-  .li-cta-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-  .btn-sm { padding: 9px 16px; font-size: 13px; }
-  .li-endorse-title { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-  .li-endorse-title span { color: var(--cyan); }
-  .endorse-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-  .endorse {
-    display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px;
-    background: var(--surface-strong); border: 1px solid var(--border); font-size: 13px; font-weight: 500;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-  .endorse:hover { border-color: var(--cyan); transform: translateY(-2px); }
-  .endorse .cnt { font-family: var(--font-mono); font-size: 11.5px; color: var(--cyan); background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 999px; }
-
-  .li-post-head { display: flex; align-items: center; gap: 9px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
-  .li-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: pulse 2s infinite; }
-  .li-embed-wrap { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); background: #fff; }
-  .li-embed-wrap iframe { display: block; width: 100%; border: 0; height: 480px; }
-  .li-fallback {
-    border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 34px 26px; text-align: center;
-    color: var(--text-muted); font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  }
-  .li-fb-avatar { width: 54px; height: 54px; border-radius: 50%; background: #0a66c2; display: grid; place-items: center; color: #fff; box-shadow: 0 10px 28px -10px rgba(10,102,194,0.6); }
-  .li-fb-avatar svg { width: 26px; height: 26px; }
-  .li-fb-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--text); }
-  .li-fb-sub { font-size: 13px; line-height: 1.6; }
-  .li-fallback a { margin-top: 4px; }
-  .li-note { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-top: 14px; letter-spacing: 0.3px; }
-  .li-view-post { display: inline-flex; align-items: center; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--cyan); text-decoration: none; transition: color 0.2s; }
-  .li-view-post:hover { color: var(--orange); }
-
-  /* ---- Responsive ---- */
-  @media (max-width: 1024px) {
-    .charts-grid, .yt-grid, .contact-grid, .li-grid { grid-template-columns: 1fr; }
-    .pillars-grid, .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero { min-height: auto; }
-    .snapshot { grid-template-columns: repeat(3, 1fr); row-gap: 22px; }
-    .snapshot .s-item + .s-item::before { display: none; }
-  }
-  @media (max-width: 768px) {
-    .nav-links { position: fixed; top: 74px; right: 0; left: 0; flex-direction: column; gap: 6px;
-      background: rgba(13, 17, 23, 0.98); padding: 22px 0 30px; border-bottom: 1px solid var(--border);
-      transform: translateY(-140%); transition: transform 0.35s ease; backdrop-filter: blur(20px); }
-    .nav-links.open { transform: translateY(0); }
-    .nav-links a { font-size: 16px; padding: 9px 0; }
-    .hamburger { display: flex; }
-    .nav-right { gap: 8px; }
-    .nav-cta { padding: 9px 14px; font-size: 12.5px; }
-    .nav-cta::before { content: ""; margin-right: 0; }
-    .section { padding: 76px 0; }
-    .pillars-grid, .metrics-grid { grid-template-columns: 1fr; }
-    .hero-actions .btn { flex: 1 1 100%; }
-    .hero-actions .btn:first-child { flex: 1 1 100%; }
-    .form-row { grid-template-columns: 1fr; }
-    .footer-inner { justify-content: center; text-align: center; }
-    .hero { padding: 104px 0 56px; }
-  }
-  @media (max-width: 480px) {
-    .chart-wrap { height: 250px; }
-    .snapshot { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .yt-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .latest-video { flex-direction: column; }
-    .latest-thumb { width: 100%; height: 150px; }
-    .li-embed-wrap iframe { height: 430px; }
-    .float-cta { right: 14px; bottom: 14px; left: 14px; justify-content: center; }
-  }
-</style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<script>
-  document.documentElement.classList.add('js');
-  function placeholderIcon() {
-    return '<span class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h18v18H3zM3 15l5-5 4 4 3-3 6 6"/><circle cx="9" cy="8" r="1.6"/></svg></span>';
-  }
-  window.placeholderIcon = placeholderIcon;
-  function tejasSVG() {
-    return '<div class="ride-svg"><svg viewBox="0 0 420 130" fill="none"><g stroke="url(#g1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 95 h28 l12 18 h38 l-2 -18 h34 l4 18 h34 l8 -20 h16 l14 20 h56 l-6 -20 h24 l8 20 h34 l-4 -26 h20"/><circle cx="72" cy="104" r="13" stroke="#38bdf8" fill="rgba(56,189,248,0.12)"/><circle cx="252" cy="104" r="13" stroke="#f97316" fill="rgba(249,115,22,0.12)"/><path d="M120 95 l-4 -16 h30 l6 16"/></g><defs><linearGradient id="g1" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="0.55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs></svg></div>';
-  }
-  window.tejasSVG = tejasSVG;
-</script>
+  <!-- TOP NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-bg" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Rohit Kankhedia Home">
+        <span class="brand-mark">RK</span>
+        <span class="brand-text">
+          <span class="brand-name">Rohit Kankhedia</span>
+          <span class="brand-tag">VISUAL // 2027</span>
+        </span>
+      </a>
 
-<div class="progress" id="progressBar"></div>
-<div class="bg-grid"></div>
-<div class="noise"></div>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#storyboard">Storyboard</a>
+        <a href="#blueprints">Blueprints</a>
+        <a href="#rhythm">Tejas &amp; Run</a>
+        <a href="#tools">Free Tools</a>
+        <a href="#connect">Contact</a>
+      </nav>
 
-<div class="bg-orbs">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Open command center and resume">
+          <span class="cmd-dot"></span>
+          <span>Ask / Resume</span>
+          <kbd>⌘K</kbd>
+        </button>
 
-<!-- NAV -->
-<header class="nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#top" class="nav-logo">rohit<span>.k</span></a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#metrics">Metrics</a></li>
-      <li><a href="#pillars">Pillars</a></li>
-      <li><a href="#youtube">Content</a></li>
-      <li><a href="#linkedin">LinkedIn</a></li>
-    </ul>
-    <div class="nav-right">
-      <a href="#contact" class="btn nav-cta">Work With Me</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between Obsidian Dark and Paper Light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a href="#connect" class="btn btn-accent btn-sm header-cta">Work With Me</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE FULLSCREEN DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-top">
+        <span class="mono-label">NAVIGATION // 2027</span>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">✕</button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Mobile navigation">
+        <a href="#storyboard" class="drawer-link"><span class="idx">01</span> Visual Storyboard</a>
+        <a href="#blueprints" class="drawer-link"><span class="idx">02</span> System Blueprints</a>
+        <a href="#rhythm" class="drawer-link"><span class="idx">03</span> Tejas &amp; Endurance</a>
+        <a href="#voice" class="drawer-link"><span class="idx">04</span> Peer Proof &amp; Notes</a>
+        <a href="#tools" class="drawer-link"><span class="idx">05</span> Free Tools Lab</a>
+        <a href="#connect" class="drawer-link"><span class="idx">06</span> Collaboration Concierge</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-outline btn-block" id="mobileOpenResume">Interactive Resume / ⌘K</button>
+        <a href="#connect" class="btn btn-accent btn-block drawer-link">Start Collaboration →</a>
+      </div>
+      <div class="mobile-drawer-meta">
+        <span>rohit_kankhedia@hotmail.com</span>
+        <span>/llms.txt ready</span>
+      </div>
     </div>
   </div>
-</header>
 
-<main id="top">
+  <main id="main">
+    <div id="top"></div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-avatar reveal">
-          <img id="welcomePhoto" src="" alt="Rohit Kankhedia — welcome" />
-        </div>
-        <span class="hero-tag reveal"><span class="dot"></span> Available for consulting &amp; brand collaborations</span>
-        <h1 class="reveal delay-1">Rohit <span class="gradient-text glow">Kankhedia</span></h1>
-        <p class="hero-headline reveal delay-2">
-          Solutions Architect<span class="div">·</span>Endurance Athlete<span class="div">·</span>Motovlogger &amp; Creator
-        </p>
-        <p class="hero-sub reveal delay-2">
-          I design <strong>AI systems that scale</strong>, run <strong>5 KM every single day</strong>, and capture
-          the ride on <strong>“Tejas”</strong> — my Suzuki V-Strom 250 SX — for 90+ adventure episodes and counting.
-        </p>
-        <div class="hero-actions reveal delay-3">
-          <a href="#contact" class="btn btn-primary">Work With Me</a>
-          <a href="#resume" class="btn btn-ghost">View Resume</a>
-          <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn Profile</a>
-          <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="btn btn-orange">YouTube Channel</a>
-        </div>
-
-        <div class="snapshot glass reveal delay-4">
-          <div class="s-item"><div class="n">50<small>+</small></div><div class="l">Automation Projects</div></div>
-          <div class="s-item"><div class="n">30<small>+</small></div><div class="l">Solutions Delivered</div></div>
-          <div class="s-item"><div class="n">15<small>+</small></div><div class="l">Companies Consulted</div></div>
-          <div class="s-item"><div class="n" id="snapVideos">90<small>+</small></div><div class="l">YouTube Videos</div></div>
-          <div class="s-item"><div class="n live" id="snapSubs">96</div><div class="l">Subscribers · Live</div></div>
-          <div class="s-item"><div class="n">5 <small>KM</small></div><div class="l">Daily Run</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack"></div>
-  </div>
-
-  <!-- METRICS -->
-  <section class="section" id="metrics">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">By the numbers</span>
-        <h2 class="section-title">Metrics that <span class="gradient-text">define the discipline</span></h2>
-        <p class="section-sub">Consistency across architecture, fitness, and content creation — measured and maintained.</p>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card glass reveal delay-1">
-          <div class="icon cyan">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3m-9-9h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+    <!-- HERO: LOW-TEXT VISUAL-FIRST SPLIT -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-ribbon">
+            <span class="live-pulse"></span>
+            <span class="mono-label" id="heroRibbon">AI ARCHITECT · 5 KM RUNNER · MOTOVLOGGER</span>
           </div>
-          <div class="value"><span class="counter" data-target="50">0</span><span class="suffix">+</span></div>
-          <div class="label">Automation Projects</div>
-          <div class="desc">End-to-end workflow automation built and shipped for real business problems.</div>
-        </div>
 
-        <div class="metric-card glass reveal delay-2">
-          <div class="icon blue">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h4l2-7 4 14 3-9h5"/></svg>
-          </div>
-          <div class="value"><span class="counter" data-target="30">0</span><span class="suffix">+</span></div>
-          <div class="label">Solutions Delivered</div>
-          <div class="desc">Enterprise systems &amp; AI solutions deployed in production environments.</div>
-        </div>
+          <h1 class="hero-title" id="heroTitle">
+            Built to <span class="serif-italic">scale</span>. Trained to <span class="serif-italic accent-word">endure</span>.
+          </h1>
 
-        <div class="metric-card glass reveal delay-3">
-          <div class="icon orange">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div class="value"><span class="counter" data-target="15">0</span><span class="suffix">+</span></div>
-          <div class="label">Companies Consulted</div>
-          <div class="desc">Trusted advisor to startups and enterprises on AI &amp; architecture strategy.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHARTS -->
-  <section class="section" style="padding-top:0;" id="charts">
-    <div class="container">
-      <div class="charts-grid">
-        <div class="chart-card glass reveal">
-          <h3>Running &amp; Endurance Discipline</h3>
-          <p class="cap">Weekly running distance (KM) across the last 8 weeks — the habit that fuels everything else.</p>
-          <div class="chart-wrap"><canvas id="runChart"></canvas></div>
-        </div>
-
-        <div class="chart-card glass reveal delay-1">
-          <h3>Daily Rhythm</h3>
-          <p class="cap">A structured 2-hour daily fitness &amp; mindfulness block.</p>
-          <div class="stat-rows">
-            <div class="stat-row">
-              <div class="left">
-                <div class="icon" style="background:rgba(56,189,248,0.12);color:var(--cyan);">🏃</div>
-                <div><div class="t">Daily Run</div><div class="s">5 KM / ~1 Hour</div></div>
-              </div>
-              <div class="v">5 <small>KM</small></div>
-            </div>
-            <div class="stat-row">
-              <div class="left">
-                <div class="icon" style="background:rgba(249,115,22,0.12);color:var(--orange);">🧘</div>
-                <div><div class="t">Meditation</div><div class="s">100+ sessions completed</div></div>
-              </div>
-              <div class="v">100<small>+</small></div>
-            </div>
-            <div class="stat-row">
-              <div class="left">
-                <div class="icon" style="background:rgba(99,179,237,0.12);color:#63b3ed;">🧠</div>
-                <div><div class="t">Yoga &amp; Recovery</div><div class="s">Flexibility + injury prevention</div></div>
-              </div>
-              <div class="v">Daily</div>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge cyan">Marathon conditioning</span>
-            <span class="badge orange">Mindfulness first</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PILLARS -->
-  <section class="section" id="pillars">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">Three pillars</span>
-        <h2 class="section-title">Engineered. Trained. <span class="gradient-text">Created.</span></h2>
-        <p class="section-sub">A single operating system for the mind, the body, and the brand.</p>
-      </div>
-
-      <div class="pillars-grid">
-        <div class="pillar-card glass p1 reveal delay-1">
-          <div class="pillar-icon">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </div>
-          <div class="pillar-num">Pillar 01</div>
-          <h3>Solutions Architect &amp; AI Lead</h3>
-          <p>
-            Architecting generative AI systems and cloud-native enterprise platforms. I translate ambiguous
-            business problems into robust, scalable system designs — and automate the workflows that slow teams down.
+          <p class="hero-lead" id="heroLead">
+            <strong>Rohit Kankhedia</strong> — 50+ AI automations shipped. 5 KM run every morning. <span class="yt-video-count">121</span> videos on <em>Tejas</em>.
           </p>
-          <div class="pillar-tags">
-            <span>Generative AI</span><span>Cloud Infrastructure</span><span>Enterprise Architecture</span><span>Process Automation</span>
+
+          <!-- VISITOR LENS SWITCHER (?mode=ai | ?mode=moto | ?mode=endurance) -->
+          <div class="lens-block" role="group" aria-label="Tailor visual view">
+            <div class="lens-top-row">
+              <span class="lens-caption mono-label">VIEW LENS // HUMANS SEE VISUALS, BOTS READ <a href="llms.txt" target="_blank" rel="noopener" class="inline-llms">/LLMS.TXT</a></span>
+              <button type="button" class="copy-mode-btn" id="copyModeLinkBtn">Copy Mode URL</button>
+            </div>
+            <div class="lens-pills" id="lensPills">
+              <button type="button" class="lens-pill active" data-lens="all">All Worlds</button>
+              <button type="button" class="lens-pill" data-lens="ai">AI Architect</button>
+              <button type="button" class="lens-pill" data-lens="moto">Tejas Rides</button>
+              <button type="button" class="lens-pill" data-lens="endurance">Endurance OS</button>
+            </div>
           </div>
-          <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="pillar-link">Consult on architecture <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+
+          <div class="hero-actions">
+            <a href="#connect" class="btn btn-accent" id="heroPrimaryCta">Scope a Build →</a>
+            <button type="button" class="btn btn-outline" id="heroResumeBtn">Resume &amp; Q&amp;A</button>
+            <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
         </div>
 
-        <div class="pillar-card glass p2 reveal delay-2">
-          <div class="pillar-icon">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <!-- RIGHT VISUAL HERO CARD (COMIC ART + LIVE METRICS + AI SIZER) -->
+        <aside class="hero-visual" aria-label="Visual Identity and Live AI Sizer">
+          <div class="exec-card" id="heroAiCard">
+            <div class="comic-hero-banner">
+              <img id="heroComicImg" src="assets/comic-hero.jpg" alt="Unified graphic illustration of Rohit Kankhedia bridging AI networks, sunrise endurance, and Himalayan roads" />
+              <div class="comic-banner-overlay">
+                <span class="mono-label" id="heroComicTag">00 // SYSTEMS IN MOTION</span>
+                <span class="mono-badge">VISUAL MODE</span>
+              </div>
+            </div>
+
+            <div class="exec-metrics-row">
+              <div class="exec-metric"><strong>50+</strong><span>Automations</span></div>
+              <div class="exec-metric"><strong>30+</strong><span>Prod Systems</span></div>
+              <div class="exec-metric"><strong>15+</strong><span>Enterprises</span></div>
+              <div class="exec-metric"><strong>5 KM</strong><span>Daily Run</span></div>
+            </div>
+
+            <!-- COMPACT INTERACTIVE AI SIZER -->
+            <div class="sim-box">
+              <div class="sim-head">
+                <span class="mono-label">AI SIZER // LIVE ESTIMATOR</span>
+                <span class="sim-tag" id="simPatternTag">Hybrid RAG + Guardrails</span>
+              </div>
+
+              <div class="sim-controls">
+                <label class="sim-label" for="simVolume">
+                  <span>Daily Traffic</span>
+                  <strong id="simVolVal">25,000 / day</strong>
+                </label>
+                <input type="range" id="simVolume" min="5" max="100" step="5" value="25" />
+              </div>
+
+              <div class="sim-pills" role="group" aria-label="Select architecture pattern">
+                <button type="button" class="sim-pill active" data-pattern="rag">Hybrid RAG</button>
+                <button type="button" class="sim-pill" data-pattern="agent">Multi-Agent</button>
+                <button type="button" class="sim-pill" data-pattern="gateway">Cached GW</button>
+              </div>
+
+              <div class="sim-output">
+                <div><span>P95 Latency</span><strong id="simLatency">~390 ms</strong></div>
+                <div><span>Cost Cut</span><strong id="simSavings">-44%</strong></div>
+                <div><span>Stack</span><strong id="simStack">Vector + BM25</strong></div>
+              </div>
+            </div>
           </div>
-          <div class="pillar-num">Pillar 02</div>
-          <h3>Endurance &amp; Mindfulness Athlete</h3>
-          <p>
-            A non-negotiable daily 5 KM run, marathon conditioning, yoga recovery, and mindful meditation.
-            Mental resilience is trained the same way systems are built — one disciplined repetition at a time.
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 01: 3-PANEL COMIC STORYBOARD (SEE IT IN 3 SECONDS) -->
+    <section class="section section-alt" id="storyboard">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">01 // VISUAL STORYBOARD</span>
+            <h2 class="section-title">Three worlds. <span class="serif-italic">Zero fluff.</span></h2>
+          </div>
+          <p class="section-desc">
+            See the discipline at a glance — click any panel to jump straight to its live proof.
           </p>
-          <div class="pillar-tags">
-            <span>Daily 5KM Run</span><span>Marathon Conditioning</span><span>Yoga Recovery</span><span>Mindfulness</span>
-          </div>
-          <a href="#charts" class="pillar-link">See the training data <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
 
-        <div class="pillar-card glass p3 reveal delay-3">
-          <div class="pillar-icon">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h11v9a3 3 0 1 1-2 0M14 8h4l3 4v6h-7"/></svg>
-          </div>
-          <div class="pillar-num">Pillar 03</div>
-          <h3>Motovlogging &amp; Adventure Creator</h3>
-          <p>
-            Founder of <strong style="color:var(--text)">Rohit Rides Tejas</strong> — adventure travel motovlogging shot on
-            Tejas (Suzuki V-Strom 250 SX), 4K action cameras, and dedicated mic setups. Built for brands that want
-            authentic journeys told well.
-          </p>
-          <div class="pillar-tags">
-            <span>Motovlogging</span><span>Adventure Travel</span><span>Gear Reviews</span><span>Brand Collabs</span>
-          </div>
-          <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="pillar-link">Watch on YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- YOUTUBE -->
-  <section class="section" id="youtube">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">Live from the road</span>
-        <h2 class="section-title">Rohit <span class="gradient-text">Rides Tejas</span></h2>
-        <p class="section-sub">Adventure travel, gear deep-dives, and honest reviews — fresh from the channel.</p>
-      </div>
-
-      <div class="ride-card glass reveal" style="margin-bottom:20px;">
-        <div class="ride-media" id="rideMedia">
-          <img id="ridePhoto" src="" alt="Rohit Rides Tejas — on the road" />
-        </div>
-        <div class="ride-badge">Tejas <small>Suzuki V-Strom 250 SX · Adventure Tourer</small></div>
-        <p>4K action cameras · dedicated mic rig · 90+ videos and counting</p>
-      </div>
-
-      <div class="yt-grid">
-        <div class="yt-card glass reveal">
-          <div class="yt-head">
-            <div class="yt-logo">
-              <svg viewBox="0 0 24 24"><path d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.2 4.8 12 4.8 12 4.8s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5z"/><path d="M10 15.5v-7l6 3.5-6 3.5z" fill="#fff"/></svg>
+        <div class="comic-triptych">
+          <a href="#blueprints" class="comic-panel" data-focus="ai">
+            <div class="comic-panel-img">
+              <img src="assets/comic-architect.jpg" alt="Comic illustration of AI Solutions Architect with holographic system diagram" loading="lazy" />
+              <span class="comic-step">01 // BUILD</span>
             </div>
-            <div>
-              <h3>Rohit Rides Tejas</h3>
-              <div class="handle">@RohitRidesTejas</div>
-            </div>
-          </div>
-
-          <div class="yt-stats">
-            <div class="yt-stat"><div class="n" id="ytVideos" style="color:#ef4444;">90+</div><div class="l">Videos</div></div>
-            <div class="yt-stat"><div class="n" id="ytSubs">96</div><div class="l">Subscribers</div></div>
-            <div class="yt-stat"><div class="n" id="ytViews">—</div><div class="l">Views</div></div>
-          </div>
-
-          <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="latest-video" id="latestVideo">
-            <div class="latest-thumb" id="latestThumb">
-              <svg viewBox="0 0 24 24"><path d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.2 4.8 12 4.8 12 4.8s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5z"/><path d="M10 15.5v-7l6 3.5-6 3.5z" fill="#fff"/></svg>
-            </div>
-            <div class="latest-info">
-              <div class="tag">Latest upload</div>
-              <h4 id="latestTitle">Latest adventure from the channel</h4>
-              <div class="meta" id="latestMeta">Loading live feed…</div>
+            <div class="comic-panel-cap">
+              <h3>Enterprise AI &amp; Automation</h3>
+              <div class="cap-chips"><span>50+ Workflows</span><span>30+ Prod Systems</span></div>
             </div>
           </a>
-          <div class="yt-cta" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-            <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="btn btn-orange">Subscribe on YouTube</a>
-            <span class="yt-live-status" id="ytStatus" style="font-size:12.5px;color:var(--text-muted);">Live stats via public feed · add an API key for full accuracy</span>
-          </div>
-        </div>
 
-        <div class="yt-card glass reveal delay-1">
-          <h3 style="font-family:var(--font-display);font-size:18px;margin-bottom:14px;">Content &amp; Collaboration</h3>
-          <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">
-            Every upload is shot on <strong style="color:var(--text)">Tejas</strong> — a Suzuki V-Strom 250 SX —
-            with 4K action cameras and dedicated mic rigs. From Himalayan passes to gear teardowns.
+          <a href="#rhythm" class="comic-panel" data-focus="endurance">
+            <div class="comic-panel-img">
+              <img src="assets/comic-endurance.jpg" alt="Comic split illustration of morning 5K run and calm meditation" loading="lazy" />
+              <span class="comic-step">02 // TRAIN</span>
+            </div>
+            <div class="comic-panel-cap">
+              <h3>Endurance &amp; Stillness</h3>
+              <div class="cap-chips"><span>5 KM Daily</span><span>100+ Meditations</span></div>
+            </div>
+          </a>
+
+          <a href="#rhythm" class="comic-panel" data-focus="moto">
+            <div class="comic-panel-img">
+              <img src="assets/comic-tejas.jpg" alt="Comic illustration of motovlogger riding yellow adventure bike in Ladakh mountains" loading="lazy" />
+              <span class="comic-step">03 // RIDE</span>
+            </div>
+            <div class="comic-panel-cap">
+              <h3>Rohit Rides Tejas</h3>
+              <div class="cap-chips"><span><span class="yt-video-count">121</span> Videos</span><span><span class="yt-sub-count">117</span> Subs</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: VISUAL SYSTEM BLUEPRINTS (DIAGRAM-FIRST, LOW TEXT) -->
+    <section class="section" id="blueprints">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">02 // ARCHITECTURE DIAGRAMS</span>
+            <h2 class="section-title">Visual <span class="serif-italic">system flows.</span></h2>
+          </div>
+          <p class="section-desc">
+            Tap any blueprint card to open the full interactive node diagram.
           </p>
-          <div class="badge-row" style="margin-top:0;">
-            <span class="badge cyan">4K Action Cams</span>
-            <span class="badge orange">Dedicated Mic Rig</span>
-          </div>
-          <div style="margin-top:22px;">
-            <div class="stat-row">
-              <div class="left">
-                <div class="icon" style="background:rgba(239,68,68,0.12);color:#ef4444;">🎬</div>
-                <div><div class="t">Primary Rig</div><div class="s">Suzuki V-Strom 250 SX “Tejas”</div></div>
-              </div>
-              <div class="v">Tejas</div>
+        </div>
+
+        <div class="blueprint-grid" id="blueprintGrid">
+          <article class="blueprint-card" data-blueprint="agentic" data-focus="ai" tabindex="0" role="button" aria-label="Inspect Autonomous Enterprise Agentic Ops blueprint">
+            <div class="bp-top">
+              <span class="mono-label">FLOW 01</span>
+              <span class="bp-pill">68% Faster</span>
             </div>
-            <div class="stat-row" style="margin-top:12px;">
-              <div class="left">
-                <div class="icon" style="background:rgba(56,189,248,0.12);color:var(--cyan);">🎥</div>
-                <div><div class="t">Production</div><div class="s">4K recording + field audio</div></div>
-              </div>
-              <div class="v">4K</div>
+            <h3>Autonomous Agentic Ops</h3>
+            <div class="bp-visual-diagram" aria-hidden="true">
+              <div class="diag-node">Docs &amp; APIs</div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-node accent-node">Hybrid RAG + Guardrails</div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-node">Audited Tool Action</div>
             </div>
+            <div class="bp-footer">
+              <span class="mono-label">GEN-AI · RAG</span>
+              <span class="bp-open">Open Diagram →</span>
+            </div>
+          </article>
+
+          <article class="blueprint-card" data-blueprint="automation" data-focus="ai" tabindex="0" role="button" aria-label="Inspect Zero-Touch Workflow Mesh blueprint">
+            <div class="bp-top">
+              <span class="mono-label">FLOW 02</span>
+              <span class="bp-pill">50+ Shipped</span>
+            </div>
+            <h3>Zero-Touch Workflow Mesh</h3>
+            <div class="bp-visual-diagram" aria-hidden="true">
+              <div class="diag-node">CRM / Webhooks</div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-node accent-node">Idempotent Queue</div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-node">Self-Healing Sync</div>
+            </div>
+            <div class="bp-footer">
+              <span class="mono-label">OPS · QUEUES</span>
+              <span class="bp-open">Open Diagram →</span>
+            </div>
+          </article>
+
+          <article class="blueprint-card" data-blueprint="cloud" data-focus="ai" tabindex="0" role="button" aria-label="Inspect Cloud-Native Scale Architecture blueprint">
+            <div class="bp-top">
+              <span class="mono-label">FLOW 03</span>
+              <span class="bp-pill">30+ In Prod</span>
+            </div>
+            <h3>Cloud Scale &amp; AI Gateway</h3>
+            <div class="bp-visual-diagram" aria-hidden="true">
+              <div class="diag-node">Edge Auth + Cache</div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-node accent-node">Cost / Latency Router</div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-node">SLA Telemetry</div>
+            </div>
+            <div class="bp-footer">
+              <span class="mono-label">CLOUD · SLA</span>
+              <span class="bp-open">Open Diagram →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: THE RHYTHM BENTO (REAL TEJAS PHOTO + ENDURANCE CHART) -->
+    <section class="section section-alt" id="rhythm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">03 // REAL FOOTAGE &amp; TELEMETRY</span>
+            <h2 class="section-title">On the road &amp; <span class="serif-italic">on the track.</span></h2>
           </div>
-          <p style="color:var(--text-muted);font-size:13.5px;margin-top:18px;">
-            Media kit and partnership rates available on request — sponsorships, gear integrations, destination rides.
+          <p class="section-desc">
+            Real expedition visuals + hoverable weekly run telemetry.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- LINKEDIN -->
-  <section class="section" id="linkedin">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">LinkedIn · public profile</span>
-        <h2 class="section-title">What I'm talking about <span class="gradient-text">in the industry</span></h2>
-        <p class="section-sub">Latest public post, embedded live — plus the skills my network endorses me for.</p>
-      </div>
-
-      <div class="li-grid">
-        <div class="li-card glass reveal">
-          <div class="li-profile-head">
-            <div class="li-photo-wrap">
-              <img class="li-photo" id="liPhoto" src="" alt="Rohit Kankhedia — LinkedIn profile" />
-            </div>
-            <div>
-              <h3>Rohit Kankhedia</h3>
-              <div class="li-title">Solutions Architect | AI Lead | Endurance Athlete | Motovlogger</div>
-              <div class="li-cta-row">
-                <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Connect on LinkedIn</a>
+        <div class="bento-grid">
+          <article class="bento-card bento-wide" data-focus="moto">
+            <div class="bento-media-wrap">
+              <img src="assets/tejas.jpg" alt="Rohit Kankhedia with helmet raised atop Suzuki V-Strom 250 SX Tejas in Ladakh" loading="lazy" />
+              <div class="bento-media-overlay">
+                <span class="mono-label">YOUTUBE // @ROHITRIDESTEJAS</span>
+                <span class="rig-pill">4K Action Cam + Mic Rig</span>
               </div>
             </div>
-          </div>
 
-          <div class="li-endorse-title"><span>✦</span> Skills &amp; endorsements <span>· as on LinkedIn</span></div>
-          <div class="endorse-grid" id="endorseGrid"></div>
-          <p class="li-note">Endorsement counts below come from your profile — update them in CONFIG.endorsements.</p>
-        </div>
-
-        <div class="li-card glass reveal delay-1">
-          <div class="li-post-head"><span class="li-live-dot"></span> Latest post · embedded live</div>
-          <div class="li-embed-wrap" id="liEmbedWrap">
-            <div class="li-fallback" id="liFallback">
-              <div class="li-fb-avatar" id="liFbAvatar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></div>
-              <div class="li-fb-title">Your latest post will appear here</div>
-              <div class="li-fb-sub">Paste your latest post link into <strong>CONFIG.linkedinPostUrl</strong> (⋯ → <em>Copy link to post</em>) and it embeds live.</div>
-              <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener">View profile →</a>
-            </div>
-          </div>
-          <p class="li-note">The post is rendered by LinkedIn's official embed — genuine content, likes &amp; comments.</p>
-          <a class="li-view-post" href="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7491005869900529664?collapsed=1" target="_blank" rel="noopener">View post on LinkedIn ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section cta-section" id="contact">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">Let's build something</span>
-        <h2 class="section-title">Work, partner, or <span class="gradient-text">sponsor</span></h2>
-        <p class="section-sub">Technical consulting, brand partnerships, and media kit inquiries — all welcome here.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-card glass reveal">
-          <h3>Ways to work together</h3>
-          <p>Pick your lane — architecture, endurance, or adventure content. I respond within 48 hours.</p>
-          <div class="purpose-list">
-            <div class="purpose">
-              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-              Technical consulting &amp; AI architecture advisory
-            </div>
-            <div class="purpose">
-              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-              Brand sponsorships &amp; motovlog collaborations
-            </div>
-            <div class="purpose">
-              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-              Media kit &amp; gear review requests
-            </div>
-            <div class="purpose">
-              <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-              Speaking, workshops &amp; endurance brand activations
-            </div>
-          </div>
-          <div class="direct-links">
-            <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="direct-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-              linkedin.com/in/rohitkankhedia
-            </a>
-            <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="direct-link">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.2 4.8 12 4.8 12 4.8s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5z"/><path d="M10 15.5v-7l6 3.5-6 3.5z"/></svg>
-              youtube.com/@RohitRidesTejas
-            </a>
-          </div>
-        </div>
-
-        <div class="form-card glass reveal delay-1">
-          <h3>Send a message</h3>
-          <p class="form-sub">For partnerships, media kits, or consulting. I reply fast.</p>
-          <form id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Your name</label>
-                <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+            <div class="bento-body">
+              <div class="yt-title-row">
+                <div>
+                  <h3>Rohit Rides Tejas</h3>
+                  <p class="muted">Suzuki V-Strom 250 SX · Himalayan expeditions &amp; gear reviews.</p>
+                </div>
+                <div class="yt-mini-stats">
+                  <div><strong id="bentoVideos">121</strong><span>Videos</span></div>
+                  <div><strong id="bentoViews">12.4K</strong><span>Views</span></div>
+                  <div><strong id="bentoSubs">117</strong><span>Subscribers</span></div>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="you@company.com" required />
+
+              <div class="featured-episode">
+                <div class="ep-head-row">
+                  <span class="ep-badge">LATEST UPLOAD · LIVE SYNC</span>
+                  <span class="mono-label" id="ytSyncBadge">LIVE</span>
+                </div>
+                <div class="ep-content">
+                  <div class="ep-lead">
+                    <img id="latestEpThumb" class="ep-thumb" src="https://i.ytimg.com/vi/SbdEZa4-w-k/mqdefault.jpg" alt="Latest YouTube upload thumbnail" loading="lazy" />
+                    <div>
+                      <strong id="featuredEpTitle">दिल्ली की भीड़ और प्रदूषण पर सच</strong>
+                      <span id="featuredEpMeta">2 Dec 2026 · @RohitRidesTejas</span>
+                    </div>
+                  </div>
+                  <div class="ep-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="openMediaKitBtn">Media Kit</button>
+                    <a href="https://www.youtube.com/watch?v=SbdEZa4-w-k" id="featuredEpLink" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Watch ↗</a>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="form-group">
-              <label for="type">What's this about?</label>
-              <select id="type" name="type">
-                <option value="brand">Brand Sponsorship / Collaboration</option>
-                <option value="media">Media Kit Request</option>
-                <option value="consulting">Technical Consulting</option>
-                <option value="other">Something else</option>
-              </select>
+          </article>
+
+          <article class="bento-card" data-focus="endurance">
+            <div class="bento-card-head">
+              <div>
+                <span class="mono-label">ENDURANCE TELEMETRY</span>
+                <h3 id="telemetryTitle">8-Week Run Volume</h3>
+              </div>
+              <div class="seg-toggle" role="group" aria-label="Switch telemetry view">
+                <button type="button" class="seg-btn active" data-chart="volume">KM / Wk</button>
+                <button type="button" class="seg-btn" data-chart="protocol">Daily OS</button>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about your project, brand, or idea…" required></textarea>
+
+            <div class="telemetry-panel" id="telemetryVolume">
+              <div class="svg-chart-wrap" id="runSvgWrap"></div>
+              <div class="chart-tooltip-bar" id="chartReadout">
+                <span class="mono-label">HOVER POINT</span>
+                <strong>Avg 37.9 KM / wk · 5 KM daily</strong>
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
-            <div class="form-status" id="formStatus" aria-live="polite"></div>
+
+            <div class="telemetry-panel hidden" id="telemetryProtocol">
+              <div class="protocol-list">
+                <div class="protocol-row">
+                  <div><strong>06:00 — Morning Run</strong><span>Aerobic baseline</span></div>
+                  <span class="mono-badge">5 KM</span>
+                </div>
+                <div class="protocol-row">
+                  <div><strong>07:00 — Yoga &amp; Mobility</strong><span>Joint recovery</span></div>
+                  <span class="mono-badge">DAILY</span>
+                </div>
+                <div class="protocol-row">
+                  <div><strong>07:30 — Meditation</strong><span>Mental stillness</span></div>
+                  <span class="mono-badge">100+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-foot-tags">
+              <span>2-Hr Daily Block</span>
+              <span>Marathon Prep</span>
+              <span>Zero Excuses</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PEER PROOF + COMPACT FIELD NOTES -->
+    <section class="section" id="voice">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">04 // PROOF &amp; FIELD NOTES</span>
+            <h2 class="section-title">Endorsed skills &amp; <span class="serif-italic">deep-dives.</span></h2>
+          </div>
+          <p class="section-desc">
+            Scannable skill bars + expandable technical articles (for humans or AI bots).
+          </p>
+        </div>
+
+        <div class="voice-grid">
+          <div class="voice-card" data-focus="ai">
+            <div class="voice-card-head">
+              <div class="avatar-chip">
+                <img src="assets/avatar.jpg" alt="Rohit Kankhedia" onerror="this.style.display='none'" />
+                <div>
+                  <strong>Rohit Kankhedia</strong>
+                  <span>1,240+ LinkedIn Followers</span>
+                </div>
+              </div>
+              <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">LinkedIn ↗</a>
+            </div>
+            <div class="skills-bars" id="skillsBars"></div>
+          </div>
+
+          <div class="voice-card" data-focus="ai" id="notes">
+            <div class="voice-card-head">
+              <div>
+                <span class="mono-label">CLICK TO READ // TECHNICAL NOTES</span>
+                <h3>Architecture Field Notes</h3>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleLiEmbedBtn">LinkedIn Post</button>
+            </div>
+
+            <div class="compact-notes-list">
+              <button type="button" class="compact-note-row" data-note="rag-production">
+                <div><strong>01. Why 80% of Enterprise RAG Fails After Demo</strong><span>Hybrid retrieval · Guardrails · Caching</span></div>
+                <span>Read →</span>
+              </button>
+              <button type="button" class="compact-note-row" data-note="event-automation">
+                <div><strong>02. Idempotent Automation (50+ Workflows)</strong><span>Queues · Deduplication · DLQ</span></div>
+                <span>Read →</span>
+              </button>
+              <button type="button" class="compact-note-row" data-note="ladakh-systems">
+                <div><strong>03. Ladakh Passes to Production LLMs</strong><span>Redundancy · Telemetry · Calm</span></div>
+                <span>Read →</span>
+              </button>
+            </div>
+
+            <div class="li-embed-box hidden" id="liEmbedBox">
+              <iframe id="liIframe" title="Rohit Kankhedia LinkedIn Post" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: FREE UTILITY LAB (SOLVE REAL PROBLEMS IN-BROWSER) -->
+    <section class="section section-alt" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">05 // FREE TOOLS LAB · 100% PRIVATE IN-BROWSER</span>
+            <h2 class="section-title">Solve something <span class="serif-italic">right now.</span></h2>
+          </div>
+          <p class="section-desc">
+            Zero signups. Zero server uploads. Free utilities built to save you time.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-launch-card" data-tool="ats" tabindex="0" role="button" aria-label="Launch ATS Resume Scorer and Reformatter">
+            <div class="bp-top">
+              <span class="mono-label">TOOL 01 // CAREER</span>
+              <span class="bp-pill">100% Private</span>
+            </div>
+            <h3>ATS Resume Scorer &amp; Clean Reformatter</h3>
+            <p>Upload or paste your resume + target JD to get an instant ATS score, missing keyword check, and a clean single-column PDF/TXT export.</p>
+            <div class="bp-footer">
+              <span class="mono-label">PDF · TXT · JD MATCH</span>
+              <span class="bp-open">Launch Tool →</span>
+            </div>
+          </article>
+
+          <article class="tool-launch-card" data-tool="rag" tabindex="0" role="button" aria-label="Launch RAG and LLM Cost Planner">
+            <div class="bp-top">
+              <span class="mono-label">TOOL 02 // AI TEAMS</span>
+              <span class="bp-pill">Live Estimator</span>
+            </div>
+            <h3>RAG &amp; LLM Cost / Latency Planner</h3>
+            <p>Size monthly token spend, semantic cache savings, P95 latency, and vector index requirements for production GenAI workloads.</p>
+            <div class="bp-footer">
+              <span class="mono-label">TOKENS · CACHE · SLA</span>
+              <span class="bp-open">Launch Planner →</span>
+            </div>
+          </article>
+
+          <article class="tool-launch-card" data-tool="ride" tabindex="0" role="button" aria-label="Launch High-Altitude Ride Checklist">
+            <div class="bp-top">
+              <span class="mono-label">TOOL 03 // RIDERS</span>
+              <span class="bp-pill">Field Tested</span>
+            </div>
+            <h3>High-Altitude Moto &amp; 4K Rig Checklist</h3>
+            <p>Interactive packing and safety checklist refined across Ladakh passes on Tejas—bike prep, dual-cam power, and altitude essentials.</p>
+            <div class="bp-footer">
+              <span class="mono-label">MOTO · 4K RIG · SAVES</span>
+              <span class="bp-open">Open Checklist →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: SMART COLLABORATION CONCIERGE -->
+    <section class="section" id="connect">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">06 // COLLABORATION CONCIERGE</span>
+            <h2 class="section-title">Tap a track. <span class="serif-italic">Send a brief.</span></h2>
+          </div>
+          <p class="section-desc">
+            Pick your goal — generates a ready-to-send brief in seconds.
+          </p>
+        </div>
+
+        <div class="concierge-grid">
+          <div class="concierge-panel">
+            <div class="step-block">
+              <span class="mono-label">01 // TRACK</span>
+              <div class="choice-grid" id="laneChoices">
+                <button type="button" class="choice-chip active" data-lane="AI Architecture Advisory">AI Architecture</button>
+                <button type="button" class="choice-chip" data-lane="End-to-End Automation Build">Automation Build</button>
+                <button type="button" class="choice-chip" data-lane="Brand & Moto Sponsorship">Moto Sponsorship</button>
+                <button type="button" class="choice-chip" data-lane="Speaking / Podcast">Speaking / Podcast</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <span class="mono-label">02 // FORMAT</span>
+              <div class="choice-grid" id="formatChoices">
+                <button type="button" class="choice-chip active" data-format="2-Week Architecture Sprint">2-Week Sprint</button>
+                <button type="button" class="choice-chip" data-format="Monthly Advisory Retainer">Advisory Retainer</button>
+                <button type="button" class="choice-chip" data-format="Dedicated YouTube Integration">Video Integration</button>
+                <button type="button" class="choice-chip" data-format="Media Kit & Intro Call">Media Kit / Call</button>
+              </div>
+            </div>
+
+            <div class="direct-channel-cards">
+              <a href="mailto:rohit_kankhedia@hotmail.com" class="channel-row">
+                <div><strong>Email</strong><span>rohit_kankhedia@hotmail.com</span></div><span>↗</span>
+              </a>
+              <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="channel-row">
+                <div><strong>LinkedIn</strong><span>/in/rohitkankhedia</span></div><span>↗</span>
+              </a>
+              <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="channel-row">
+                <div><strong>YouTube</strong><span>@RohitRidesTejas</span></div><span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="concierge-form" id="conciergeForm" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cName">Name</label>
+                <input type="text" id="cName" placeholder="Aarav Mehta" required />
+              </div>
+              <div class="field">
+                <label for="cEmail">Email</label>
+                <input type="email" id="cEmail" placeholder="aarav@company.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cNote">Goal (1–2 lines)</label>
+              <textarea id="cNote" rows="3" placeholder="System bottleneck, AI advisory, or sponsorship timeline..." required></textarea>
+            </div>
+
+            <div class="brief-preview" id="briefPreview" aria-live="polite"></div>
+
+            <div class="concierge-actions">
+              <button type="submit" class="btn btn-accent">Send via Email →</button>
+              <button type="button" class="btn btn-outline" id="copyBriefBtn">Copy Brief</button>
+            </div>
+
+            <div class="concierge-feedback" id="conciergeFeedback" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- RESUME -->
-  <section class="section" id="resume" style="padding-top:0;">
-    <div class="container">
-      <div class="section-head center reveal">
-        <span class="eyebrow center">Credentials</span>
-        <h2 class="section-title">View <span class="gradient-text">Resume</span></h2>
-        <p class="section-sub">A full breakdown of experience, certifications, and achievements.</p>
-        <div style="margin-top:28px;">
-          <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:16px 40px;">Open Resume / LinkedIn</a>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark">RK</span>
+        <div>
+          <strong>Rohit Kankhedia</strong>
+          <p>Visual Portfolio for Humans · <a href="llms.txt" target="_blank" rel="noopener" class="inline-llms">/llms.txt</a> for AI Agents</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="text-link" id="footerResumeBtn">Resume</button>
+        <a href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <div class="footer-copy mono-label">© 2026–2027 ROHIT KANKHEDIA</div>
+    </div>
+  </footer>
+
+  <!-- BLUEPRINT & FIELD NOTE READER MODAL -->
+  <div class="modal-backdrop hidden" id="blueprintModal" role="dialog" aria-modal="true" aria-labelledby="bpModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label accent-text" id="bpModalTag">ARCHITECTURE BLUEPRINT</span>
+          <h3 id="bpModalTitle">Blueprint Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="blueprintModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="bpModalBody"></div>
+    </div>
+  </div>
+
+  <!-- COMMAND CENTER / INTERACTIVE RESUME & MEDIA KIT MODAL (⌘K) -->
+  <div class="modal-backdrop hidden" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label accent-text">COMMAND CENTER // ⌘K</span>
+          <h3 id="cmdModalTitle">Rohit Kankhedia — Interactive Profile</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="cmdModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="cmd-tabs" role="tablist">
+        <button type="button" class="cmd-tab active" data-tab="ask" role="tab" aria-selected="true">Ask Profile</button>
+        <button type="button" class="cmd-tab" data-tab="resume" role="tab" aria-selected="false">Resume / CV</button>
+        <button type="button" class="cmd-tab" data-tab="mediakit" role="tab" aria-selected="false">Tejas Media Kit</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="cmd-panel" id="tab-ask">
+          <div class="ask-input-wrap">
+            <input type="text" id="askInput" placeholder="Ask about AI stack, consulting, Tejas rig, or daily routine..." />
+          </div>
+          <div class="ask-chips" id="askChips">
+            <button type="button" data-q="ai">AI Stack &amp; Impact</button>
+            <button type="button" data-q="hire">Hiring / Advisory</button>
+            <button type="button" data-q="tejas">Tejas &amp; Collabs</button>
+            <button type="button" data-q="routine">Daily 5K Routine</button>
+          </div>
+          <div class="ask-answer" id="askAnswer"></div>
+        </div>
+
+        <div class="cmd-panel hidden" id="tab-resume">
+          <div class="resume-sheet" id="resumeSheet">
+            <div class="resume-top">
+              <div>
+                <h4>Rohit Kankhedia</h4>
+                <p>Solutions Architect &amp; AI Lead · Remote / India</p>
+              </div>
+              <button type="button" class="btn btn-accent btn-sm no-print" id="printResumeBtn">Print / Save PDF</button>
+            </div>
+            <div class="resume-cols">
+              <div>
+                <h5>Core Impact &amp; Delivery</h5>
+                <ul>
+                  <li><strong>50+ Automation Projects:</strong> End-to-end enterprise workflow &amp; AI pipelines shipped.</li>
+                  <li><strong>30+ Production Deliveries:</strong> Cloud-native architectures &amp; generative AI systems at scale.</li>
+                  <li><strong>15+ Companies Consulted:</strong> AI strategy, system design, and cloud transformation.</li>
+                </ul>
+                <h5>Top Endorsed Skills</h5>
+                <p class="resume-tags">Generative AI (20) · Cloud Architecture (18) · System Design (15) · Process Automation (14) · Enterprise Architecture (12)</p>
+              </div>
+              <div>
+                <h5>Discipline &amp; Creator</h5>
+                <ul>
+                  <li><strong>Endurance:</strong> 5 KM daily run, marathon prep, 100+ meditation sessions.</li>
+                  <li><strong>Rohit Rides Tejas:</strong> <span class="yt-video-count">121</span> videos, <span class="yt-sub-count">117</span> subscribers, 4K production rig.</li>
+                </ul>
+                <h5>Channels</h5>
+                <p class="resume-links">linkedin.com/in/rohitkankhedia<br />youtube.com/@RohitRidesTejas<br />rohit_kankhedia@hotmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-panel hidden" id="tab-mediakit">
+          <div class="mediakit-grid">
+            <div class="mk-box"><span class="mono-label">MACHINE</span><h4>“Tejas” V-Strom 250 SX</h4><p>Himalayan expeditions &amp; gear field tests.</p></div>
+            <div class="mk-box"><span class="mono-label">RIG</span><h4>4K Action + Field Audio</h4><p>Multi-angle 4K capture across 92+ episodes.</p></div>
+            <div class="mk-box"><span class="mono-label">COLLABS</span><h4>Gear &amp; Tech Reviews</h4><p>Honest teardowns &amp; destination integrations.</p></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" id="scopeSponsorBtn">Scope Brand Collab →</button>
+            <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Visit Channel ↗</a>
+          </div>
         </div>
       </div>
     </div>
-  </section>
-
-</main>
-
-<a href="#contact" class="float-cta" id="floatCta">Work With Me<span>→</span></a>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container footer-inner">
-    <div class="footer-brand">rohit<span>.k</span></div>
-    <div class="footer-social">
-      <a href="https://www.linkedin.com/in/rohitkankhedia/" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
-      </a>
-      <a href="https://www.youtube.com/@RohitRidesTejas" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.4-.4-5c-.2-.9-.9-1.6-1.8-1.8C19.2 4.8 12 4.8 12 4.8s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.6 1 12 1 12s0 3.4.4 5c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-5 .4-5z"/><path d="M10 15.5v-7l6 3.5-6 3.5z"/></svg>
-      </a>
-      <a href="mailto:hello@rohitkankhedia.dev" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-      </a>
-    </div>
-    <div class="footer-note">© <span id="year">2026</span> Rohit Kankhedia · Designed &amp; built with discipline.</div>
   </div>
-</footer>
 
-<script>
-(function () {
-  'use strict';
+  <!-- FREE TOOLS STUDIO MODAL -->
+  <div class="modal-backdrop hidden" id="toolsModal" role="dialog" aria-modal="true" aria-labelledby="toolsModalTitle">
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <div>
+          <span class="mono-label accent-text">FREE TOOLS LAB // ZERO SERVER UPLOAD</span>
+          <h3 id="toolsModalTitle">Utility Studio</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="toolsModal" aria-label="Close tools modal">✕</button>
+      </div>
 
-  /* ---------- Nav: scroll state + mobile menu ---------- */
-  var nav = document.getElementById('nav');
-  var hamburger = document.getElementById('hamburger');
-  var navLinks = document.getElementById('navLinks');
-  var progressBar = document.getElementById('progressBar');
-  var floatCta = document.getElementById('floatCta');
+      <div class="cmd-tabs" role="tablist">
+        <button type="button" class="cmd-tab active" data-tool-tab="ats" role="tab" aria-selected="true">ATS Resume Optimizer</button>
+        <button type="button" class="cmd-tab" data-tool-tab="rag" role="tab" aria-selected="false">LLM Cost &amp; Latency</button>
+        <button type="button" class="cmd-tab" data-tool-tab="ride" role="tab" aria-selected="false">Moto Expedition Checklist</button>
+      </div>
 
-  function onScroll() {
-    nav.classList.toggle('scrolled', window.scrollY > 10);
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    if (progressBar && max > 0) progressBar.style.width = ((h.scrollTop / max) * 100) + '%';
-    if (floatCta) floatCta.classList.toggle('show', window.scrollY > 240);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+      <div class="modal-body">
+        <!-- TOOL 1: ATS RESUME OPTIMIZER -->
+        <div class="tool-panel" id="tool-panel-ats">
+          <div class="ats-toolbar">
+            <label class="btn btn-outline btn-sm file-upload-btn">
+              Upload Resume (.txt / .md / .pdf)
+              <input type="file" id="atsFileInput" accept=".txt,.md,.pdf" hidden />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="atsSampleBtn">Load Sample Resume</button>
+            <span class="mono-label" id="atsFileStatus">100% local in your browser</span>
+          </div>
 
-  /* Force-reveal safety: every .reveal element becomes visible within 1.4s
-     even if IntersectionObserver fails or fires late. */
-  setTimeout(function () {
-    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
-  }, 1400);
+          <div class="ats-grid">
+            <div class="ats-inputs">
+              <div class="field">
+                <label for="atsResumeText">Your Resume Text</label>
+                <textarea id="atsResumeText" rows="9" placeholder="Paste your resume text here or upload a .txt / .md / .pdf file above..."></textarea>
+              </div>
+              <div class="field">
+                <label for="atsJdText">Target Job Description (Optional — for keyword match)</label>
+                <textarea id="atsJdText" rows="4" placeholder="Paste target job description keywords or requirements..."></textarea>
+              </div>
+              <div class="ats-btn-row">
+                <button type="button" class="btn btn-accent" id="atsAnalyzeBtn">Analyze &amp; Format ATS →</button>
+                <button type="button" class="btn btn-outline btn-sm" id="atsCopyPromptBtn">Copy AI Rewrite Prompt</button>
+              </div>
+            </div>
 
-  hamburger.addEventListener('click', function () {
-    hamburger.classList.toggle('open');
-    navLinks.classList.toggle('open');
-  });
-  navLinks.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
-      navLinks.classList.remove('open');
-      hamburger.classList.remove('open');
-    }
-  });
+            <div class="ats-results">
+              <div class="ats-score-card">
+                <div class="ats-score-ring">
+                  <strong id="atsScoreVal">—</strong>
+                  <span>ATS Score</span>
+                </div>
+                <div class="ats-bars" id="atsBars">
+                  <div class="ats-bar-item"><span>Sections &amp; Contact</span><strong id="atsSecScore">—</strong></div>
+                  <div class="ats-bar-item"><span>Quantified Metrics</span><strong id="atsMetScore">—</strong></div>
+                  <div class="ats-bar-item"><span>Action Verbs</span><strong id="atsVerbScore">—</strong></div>
+                  <div class="ats-bar-item"><span>JD Keyword Match</span><strong id="atsJdScore">—</strong></div>
+                </div>
+              </div>
 
-  /* ---------- Marquee ticker ---------- */
-  var marqueeTrack = document.getElementById('marqueeTrack');
-  if (marqueeTrack) {
-    function buildMarquee() {
-      var items = [
-        '50+ Automation Projects', '30+ Solutions Delivered', '15+ Companies Consulted',
-        '90+ YouTube Videos', '100+ Meditation Sessions', '5 KM Daily Run',
-        'Suzuki V-Strom 250 SX “Tejas”', '4K Action Cameras'
-      ];
-      var html = '';
-      for (var copy = 0; copy < 2; copy++) {
-        items.forEach(function (t) {
-          html += '<span>' + t + '</span><span class="sep">✦</span>';
-        });
-      }
-      marqueeTrack.innerHTML = html;
-    }
-    buildMarquee();
-  }
+              <div class="ats-findings" id="atsFindings">
+                <p class="muted" style="margin:0;">Paste or upload a resume and click <strong>Analyze &amp; Format ATS</strong> to get instant diagnostics and a clean single-column reformatted CV.</p>
+              </div>
 
-  /* ---------- Card tilt (desktop only) ---------- */
-  if (window.matchMedia('(pointer: fine)').matches) {
-    var tiltEls = document.querySelectorAll('.glass');
-    tiltEls.forEach(function (el) {
-      el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width;
-        var y = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--mx', (x * 100) + '%');
-        el.style.setProperty('--my', (y * 100) + '%');
-        el.style.transform = 'perspective(1000px) translateY(-5px) rotateX(' + ((0.5 - y) * 3) + 'deg) rotateY(' + ((x - 0.5) * 3) + 'deg)';
-      });
-      el.addEventListener('mouseleave', function () { el.style.transform = ''; });
-    });
-  }
+              <div class="ats-formatted-wrap hidden" id="atsFormattedWrap">
+                <div class="ats-formatted-head">
+                  <span class="mono-label">CLEAN ATS SINGLE-COLUMN OUTPUT</span>
+                  <div class="ats-export-btns">
+                    <button type="button" class="btn btn-outline btn-sm" id="atsCopyCleanBtn">Copy Text</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="atsDownloadTxtBtn">Download .txt</button>
+                    <button type="button" class="btn btn-accent btn-sm" id="atsPrintPdfBtn">Print / Save PDF</button>
+                  </div>
+                </div>
+                <pre class="ats-clean-sheet" id="atsFormattedSheet"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  /* ---------- Reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); ro.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { ro.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
-  }
+        <!-- TOOL 2: LLM / RAG COST & LATENCY PLANNER -->
+        <div class="tool-panel hidden" id="tool-panel-rag">
+          <div class="rag-planner-grid">
+            <div class="rag-controls">
+              <div class="field">
+                <label class="sim-label" for="ragDailyQ"><span>Daily Queries</span><strong id="ragDailyQVal">50,000 / day</strong></label>
+                <input type="range" id="ragDailyQ" min="5" max="300" step="5" value="50" />
+              </div>
+              <div class="field">
+                <label class="sim-label" for="ragTokens"><span>Avg Context + Output Tokens / Query</span><strong id="ragTokensVal">4,000 tokens</strong></label>
+                <input type="range" id="ragTokens" min="1000" max="16000" step="500" value="4000" />
+              </div>
+              <div class="field">
+                <label>Routing Strategy</label>
+                <div class="choice-grid" id="ragTierChoices">
+                  <button type="button" class="choice-chip active" data-tier="hybrid">Cached + Tiered Router</button>
+                  <button type="button" class="choice-chip" data-tier="frontier">Uncached Frontier Only</button>
+                  <button type="button" class="choice-chip" data-tier="flash">Fast Compact Model</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Retrieval Mode</label>
+                <div class="choice-grid" id="ragRetChoices">
+                  <button type="button" class="choice-chip active" data-ret="hybrid">Hybrid (BM25 + Vector)</button>
+                  <button type="button" class="choice-chip" data-ret="rerank">Hybrid + Cross-Encoder</button>
+                </div>
+              </div>
+            </div>
 
-  /* ---------- Animated counters ---------- */
-  function animateCounter(el) {
-    var target = parseInt(el.getAttribute('data-target'), 10);
-    var dur = 1600;
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target);
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = target;
-    }
-    requestAnimationFrame(step);
-  }
-  var counters = document.querySelectorAll('.counter');
-  if ('IntersectionObserver' in window) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { animateCounter(entry.target); co.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else {
-    counters.forEach(function (el) { el.textContent = el.getAttribute('data-target'); });
-  }
+            <div class="rag-outputs">
+              <div class="rag-kpi-grid">
+                <div class="rag-kpi"><span>Est. Monthly Spend</span><strong id="ragMonthlyCost">$1,440</strong></div>
+                <div class="rag-kpi"><span>Monthly Savings vs Naive</span><strong id="ragMonthlySave" style="color:var(--emerald);">-$1,160 (45%)</strong></div>
+                <div class="rag-kpi"><span>Est. P95 Latency</span><strong id="ragP95">~410 ms</strong></div>
+                <div class="rag-kpi"><span>Monthly Token Volume</span><strong id="ragVolTotal">6.0B tokens</strong></div>
+              </div>
+              <div class="brief-preview" id="ragArchSummary"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-accent" id="ragScopeBtn">Design This System With Rohit →</button>
+                <button type="button" class="btn btn-outline" id="ragCopySpecBtn">Copy Spec</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  /* ---------- Chart.js: running discipline ---------- */
-  function renderCharts() {
-    var ctx = document.getElementById('runChart');
-    if (!ctx || typeof Chart === 'undefined') return;
-    var gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 300);
-    gradient.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
-    gradient.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        <!-- TOOL 3: HIGH-ALTITUDE MOTO & 4K RIG CHECKLIST -->
+        <div class="tool-panel hidden" id="tool-panel-ride">
+          <div class="ride-check-head">
+            <div>
+              <strong id="rideCheckProgress">0 / 12 Ready</strong>
+              <span class="muted"> · Auto-saved locally in your browser</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="rideCheckReset">Reset All</button>
+          </div>
+          <div class="ride-check-grid" id="rideChecklistGrid"></div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" id="rideSponsorCta">Collaborate on a Ride →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'],
-        datasets: [{
-          label: 'Distance (KM)',
-          data: [35, 38, 32, 40, 35, 42, 38, 35],
-          borderColor: '#38bdf8',
-          backgroundColor: gradient,
-          fill: true,
-          tension: 0.4,
-          pointRadius: 4,
-          pointBackgroundColor: '#0d1117',
-          pointBorderColor: '#38bdf8',
-          pointBorderWidth: 2,
-          borderWidth: 2.5
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: 'rgba(13, 17, 23, 0.95)',
-            borderColor: 'rgba(56, 189, 248, 0.4)',
-            borderWidth: 1,
-            titleColor: '#e6edf3',
-            bodyColor: '#8b949e',
-            padding: 12,
-            cornerRadius: 10
-          }
-        },
-        scales: {
-          x: {
-            grid: { color: 'rgba(255,255,255,0.05)' },
-            ticks: { color: '#8b949e', font: { size: 12 } }
-          },
-          y: {
-            beginAtZero: true,
-            max: 50,
-            grid: { color: 'rgba(255,255,255,0.05)' },
-            ticks: { color: '#8b949e', font: { size: 12 }, stepSize: 10 }
-          }
-        }
-      }
-    });
-  }
-
-  /* ---------- YouTube live data ----------
-     Primary (recommended): YouTube Data API v3 — paste a free API key into
-       CONFIG.youtubeApiKey below for exact live subscribers, views & video count.
-     Fallback (works with zero setup): public RSS feed via rss2json.com for the
-       latest upload, plus channel-page parse for the real subscriber count.
-     LinkedIn posts/endorsements: LinkedIn has no public API without OAuth and blocks
-       scraping, so the latest post is shown via LinkedIn's OFFICIAL embed iframe and
-       endorsements are rendered from CONFIG.endorsements below (update counts from
-       your profile). */
-  var CONFIG = {
-    youtubeApiKey: '',                             // optional: https://console.cloud.google.com/apis
-    channelId: 'UCMzSsYlStL_3QzDQJHFbx3g',          // Rohit Rides Tejas
-    channelHandle: '@RohitRidesTejas',
-    cachedSubs: 96,                                 // last-seen real count (channel page, verified)
-
-    /* ---- Profile photo (hero top + LinkedIn card) ----
-       Defaults to your public GitHub avatar (verified). To use your LinkedIn
-       profile photo instead, paste its direct image URL into profilePhotoUrl —
-       on LinkedIn: open your photo → right-click → "Copy image address". */
-    profilePhotoUrl: 'https://avatars.githubusercontent.com/u/45589764?v=4',
-
-    /* ---- LinkedIn ---- */
-    linkedinProfile: 'https://www.linkedin.com/in/rohitkankhedia/',
-    linkedinPostUrl: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7491005869900529664?collapsed=1',
-    linkedinPostUrn: 'ugcPost',                     // URN type for the embed: 'ugcPost' / 'activity' / 'share'
-    endorsements: [                                 // <-- update counts to match your LinkedIn profile
-      { skill: 'Generative AI', count: 20 },
-      { skill: 'Cloud Architecture', count: 18 },
-      { skill: 'System Design', count: 15 },
-      { skill: 'Process Automation', count: 14 },
-      { skill: 'Enterprise Architecture', count: 12 },
-      { skill: 'AI Strategy', count: 10 },
-      { skill: 'Leadership', count: 12 },
-      { skill: 'Content Creation', count: 9 }
-    ]
-  };
-
-  var ytVideosEl = document.getElementById('ytVideos');
-  var ytSubsEl = document.getElementById('ytSubs');
-  var ytViewsEl = document.getElementById('ytViews');
-  var snapVideosEl = document.getElementById('snapVideos');
-  var snapSubsEl = document.getElementById('snapSubs');
-  var latestTitle = document.getElementById('latestTitle');
-  var latestMeta = document.getElementById('latestMeta');
-  var latestThumb = document.getElementById('latestThumb');
-  var ytStatus = document.getElementById('ytStatus');
-  var FALLBACK = {
-    title: 'CAUGHT IN HEAVY STORM AT PANGONG LAKE — Ladakh EP 04',
-    meta: 'Watch the latest episode on the channel'
-  };
-
-  function fmt(n) {
-    if (n === null || n === undefined || n === '') return '—';
-    n = Number(n);
-    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
-    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-    return String(n);
-  }
-
-  function setSubs(n) {
-    var t = fmt(n);
-    if (ytSubsEl) ytSubsEl.textContent = t;
-    if (snapSubsEl) snapSubsEl.textContent = t;
-  }
-
-  function setVideos(n, exact) {
-    var t = fmt(n) + (exact ? '' : '<small>+</small>');
-    if (ytVideosEl) ytVideosEl.textContent = fmt(n) + (exact ? '' : '+');
-    if (snapVideosEl) snapVideosEl.innerHTML = t;
-  }
-
-  function setLatestVideo(title, dateText, videoId) {
-    if (videoId && latestThumb) {
-      var img = document.createElement('img');
-      img.src = 'https://i.ytimg.com/vi/' + videoId + '/mqdefault.jpg';
-      img.alt = title;
-      img.loading = 'lazy';
-      img.onerror = function () { img.remove(); };
-      latestThumb.innerHTML = '';
-      latestThumb.appendChild(img);
-    }
-    latestTitle.textContent = title;
-    latestMeta.textContent = 'Uploaded ' + (dateText || 'recently') + ' · live via public RSS feed';
-  }
-
-  function loadFeed() {
-    var rss = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + CONFIG.channelId;
-    var url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
-    fetch(url)
-      .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
-      .then(function (d) {
-        if (d.status !== 'ok' || !d.items || !d.items.length) throw new Error('empty');
-        var it = d.items[0];
-        var title = it.title || FALLBACK.title;
-        var vid = (it.link || it.guid || '').match(/[?&]v=([\w-]{6,})/);
-        var dateText = it.pubDate ? new Date(it.pubDate).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
-        setLatestVideo(title, dateText, vid ? vid[1] : '');
-        setVideos(90, false);
-        if (ytStatus) ytStatus.textContent = 'Latest upload synced live from @RohitRidesTejas';
-      })
-      .catch(function () { setFallback(); });
-  }
-
-  function loadSubs() {
-    if (CONFIG.youtubeApiKey) {
-      fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&id=' + CONFIG.channelId + '&key=' + CONFIG.youtubeApiKey)
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var s = d && d.items && d.items[0] && d.items[0].statistics;
-          if (!s) throw new Error('no stats');
-          setSubs(s.subscriberCount);
-          setVideos(s.videoCount, true);
-          if (ytViewsEl) ytViewsEl.textContent = fmt(s.viewCount);
-          if (ytStatus) ytStatus.textContent = 'Live stats via YouTube Data API';
-        })
-        .catch(function () { subsFallback(); });
-    } else {
-      subsFallback();
-    }
-  }
-
-  function subsFallback() {
-    setSubs(CONFIG.cachedSubs);
-    var prox = ['https://api.allorigins.win/raw?url=', 'https://corsproxy.io/?url='];
-    var tried = 0;
-    (function tryNext() {
-      if (tried >= prox.length) return;
-      var page = 'https://www.youtube.com/@' + CONFIG.channelHandle.replace('@', '');
-      fetch(prox[tried] + encodeURIComponent(page), { mode: 'cors' })
-        .then(function (r) { if (!r.ok) throw new Error('bad'); return r.text(); })
-        .then(function (html) {
-          var m = html.match(/"content"\s*:\s*"([\d,]+)\s*subscribers"/);
-          if (!m) throw new Error('no subs');
-          setSubs(m[1].replace(/,/g, ''));
-        })
-        .catch(function () { tried++; tryNext(); });
-    })();
-  }
-
-  function setFallback() {
-    latestTitle.textContent = FALLBACK.title;
-    latestMeta.textContent = FALLBACK.meta;
-    if (ytStatus) ytStatus.textContent = 'Offline preview — live data resumes when connected';
-  }
-
-  loadFeed();
-  loadSubs();
-
-  /* ---------- LinkedIn: latest post (official embed) + endorsements ---------- */
-  function liPostInfo(url) {
-    var out = { id: '', type: CONFIG.linkedinPostUrn || 'share' };
-    if (!url) return out;
-    var urn = url.match(/urn:li:(share|activity|ugcPost):(\d+)/);
-    if (urn) { out.id = urn[2]; out.type = urn[1]; return out; }
-    var act = url.match(/(?:^|[^\d])activity-(\d{8,})/);
-    if (act) { out.id = act[1]; return out; }
-    var sh = url.match(/(?:^|[^\d])(?:share|ugcPost)-(\d{8,})/);
-    if (sh) { out.id = sh[1]; return out; }
-    return out;
-  }
-
-  function liEmbed() {
-    var wrap = document.getElementById('liEmbedWrap');
-    var fallback = document.getElementById('liFallback');
-    var info = liPostInfo(CONFIG.linkedinPostUrl);
-    if (!info.id || !wrap) return;
-
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.linkedin.com/embed/feed/update/urn:li:' + info.type + ':' + info.id + '?collapsed=1';
-    iframe.height = '556';
-    iframe.width = '504';
-    iframe.frameBorder = '0';
-    iframe.allowFullscreen = true;
-    iframe.title = 'Embedded post — latest on LinkedIn';
-    iframe.setAttribute('loading', 'lazy');
-    wrap.innerHTML = '';
-    wrap.appendChild(iframe);
-    if (fallback) fallback.remove();
-  }
-
-  function liEndorsements() {
-    var grid = document.getElementById('endorseGrid');
-    if (!grid || !CONFIG.endorsements || !CONFIG.endorsements.length) return;
-    grid.innerHTML = CONFIG.endorsements.map(function (e) {
-      return '<span class="endorse">' + e.skill + '<span class="cnt">' + e.count + '</span></span>';
-    }).join('');
-  }
-
-  liEmbed();
-  liEndorsements();
-
-  /* ---------- Profile photos: primary URL, then local folder fallbacks ---------- */
-  function setPhoto(img, sources, onFail) {
-    if (!img || !sources || !sources.length) return;
-    var i = 0;
-    function tryNext() {
-      if (i >= sources.length) { img.outerHTML = (onFail || placeholderIcon)(); return; }
-      img.onload = function () { img.onerror = null; };
-      img.onerror = function () { img.onerror = null; i++; tryNext(); };
-      img.src = sources[i];
-    }
-    tryNext();
-  }
-
-  var primary = CONFIG.profilePhotoUrl || '';
-  setPhoto(document.getElementById('welcomePhoto'), [primary, 'images/welcome.jpg', 'images/linkedin.jpg', 'welcome.jpg']);
-  setPhoto(document.getElementById('liPhoto'), [primary, 'images/linkedin.jpg', 'images/welcome.jpg', 'linkedin.jpg']);
-  setPhoto(document.getElementById('ridePhoto'),
-    ['youtube.JPG', 'youtube.jpg', 'images/youtube.jpg', 'youtube.png', 'tejas.jpg'],
-    tejasSVG);
-
-  /* ---------- Contact form (demo handler) ---------- */
-  var form = document.getElementById('contactForm');
-  var status = document.getElementById('formStatus');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.name.value.trim();
-      var email = form.email.value.trim();
-      var message = form.message.value.trim();
-
-      if (!name || !message) {
-        status.textContent = 'Please fill in your name and message.';
-        status.className = 'form-status err';
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = 'Please enter a valid email address.';
-        status.className = 'form-status err';
-        return;
-      }
-
-      status.textContent = 'Thanks, ' + name + ' — your message is ready to send! (Wire up your backend or a form service like Formspree/Netlify Forms to deliver it.)';
-      status.className = 'form-status ok';
-      form.reset();
-    });
-  }
-
-  /* ---------- Footer year ---------- */
-  var yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- Lazy init charts when visible ---------- */
-  var chartCard = document.querySelector('.chart-wrap');
-  if (chartCard && 'IntersectionObserver' in window) {
-    var chartObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { renderCharts(); chartObs.disconnect(); }
-      });
-    }, { threshold: 0.25 });
-    chartObs.observe(chartCard);
-  } else {
-    renderCharts();
-  }
-})();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
