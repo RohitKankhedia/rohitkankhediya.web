@@ -193,6 +193,21 @@
         'Rohit Rides Tejas: Suzuki V-Strom 250 SX ("Tejas") with a 4K action camera + dedicated field audio rig across Himalayan expeditions',
         'Brand Collabs: Open to riding gear teardowns, tech-on-the-road integrations, and expedition sponsorships'
       ]
+    },
+    {
+      id: 'delhi-3d-simulation',
+      category: 'Spatial Lab',
+      title: 'Delhi 3D Spatial Simulation (1930 → 2026)',
+      sourceLabel: 'Section 03B · Delhi 3D',
+      action: { type: 'scroll', target: 'delhi3d', label: 'Explore Delhi 3D Map →' },
+      keywords: 'delhi 3d map 1930 2026 satellite blender three.js maplibre traffic yamuna aravalli metro population seismic bawana najafgarh simulation webgl',
+      summary:
+        'Section 03B features a zero-cost 3D WebGL spatial simulation of Delhi-NCR (including outer hubs like Najafgarh, Jharoda, Bawana & Narela) evolving from 1930 to 2026 with BIS Seismic Zone IV micro-zonation.',
+      bullets: [
+        'Free 360° Camera & Dual Renderers: Satellite 3D and Blender Clay 3D across Central & Outer Delhi (Connaught Place, Yamuna, Aravalli Ridge, Najafgarh, Bawana) with Click-Any-Building Floor & Window inspection',
+        '1930 → 2026 Time-Lapse & Seismic Zone IV: Scrub building heights, 1930 green agricultural farmland vs. modern sprawl, population (0.64M → 34.6M), and Seismic Zone IV soil amplification (0.20g–0.28g) + structural sway test',
+        '2026 Live IST Traffic & Physics: Car-following braking physics, Metro trains, striding pedestrians, flowing Yamuna wave currents, and sculpted wing-flapping 3D pigeons'
+      ]
     }
   ];
 
@@ -688,6 +703,11 @@
     else if (action.type === 'blueprint') api.openBlueprint(action.target);
     else if (action.type === 'note') api.openFieldNote(action.target);
     else if (action.type === 'tool') api.openTool(action.target);
+    else if (action.type === 'scroll') {
+      var targetEl = document.getElementById(action.target);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+      if (window.innerWidth <= 640) setOpen(false);
+    }
     else if (action.type === 'contact') {
       api.prefillContact({
         lane: action.lane || 'AI Architecture Advisory',

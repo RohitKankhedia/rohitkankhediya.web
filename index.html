@@ -27,6 +27,7 @@
   }
   </script>
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -48,6 +49,7 @@
         <a href="#storyboard">Storyboard</a>
         <a href="#blueprints">Blueprints</a>
         <a href="#rhythm">Tejas &amp; Run</a>
+        <a href="#delhi3d">Delhi 3D</a>
         <a href="#tools">Free Tools</a>
         <a href="#connect">Contact</a>
       </nav>
@@ -85,6 +87,7 @@
         <a href="#storyboard" class="drawer-link"><span class="idx">01</span> Visual Storyboard</a>
         <a href="#blueprints" class="drawer-link"><span class="idx">02</span> System Blueprints</a>
         <a href="#rhythm" class="drawer-link"><span class="idx">03</span> Tejas &amp; Endurance</a>
+        <a href="#delhi3d" class="drawer-link"><span class="idx">03B</span> Delhi 3D (1930→2026)</a>
         <a href="#voice" class="drawer-link"><span class="idx">04</span> Peer Proof &amp; Notes</a>
         <a href="#tools" class="drawer-link"><span class="idx">05</span> Free Tools Lab</a>
         <a href="#connect" class="drawer-link"><span class="idx">06</span> Collaboration Concierge</a>
@@ -416,6 +419,160 @@
               <span>Zero Excuses</span>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03B: INTERACTIVE 3D DELHI SIMULATION (1930 -> 2026) -->
+    <section class="section" id="delhi3d">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-label accent-text">03B // 3D SPATIAL SIMULATION · SATELLITE + WEBGL</span>
+            <h2 class="section-title">Delhi in 3D: <span class="serif-italic">1930 to 2026.</span></h2>
+          </div>
+          <p class="section-desc">
+            Free-orbit 3D satellite &amp; Blender-style architectural map — scrub through nearly a century of buildings, Yamuna river, Aravalli ridge, population, and 2026 live-clock traffic.
+          </p>
+        </div>
+
+        <div class="d3d-shell">
+          <!-- TOP TOOLBAR -->
+          <div class="d3d-toolbar">
+            <div class="d3d-group" role="group" aria-label="Map render style">
+              <span class="mono-label">RENDER</span>
+              <button type="button" class="d3d-pill active" data-d3d-style="satellite">Satellite 3D</button>
+              <button type="button" class="d3d-pill" data-d3d-style="blender">Blender Clay 3D</button>
+            </div>
+
+            <div class="d3d-group" role="group" aria-label="Camera angle presets">
+              <span class="mono-label">CAMERA</span>
+              <button type="button" class="d3d-pill active" data-d3d-cam="overview">Delhi 3D</button>
+              <button type="button" class="d3d-pill" data-d3d-cam="cp">Connaught Place</button>
+              <button type="button" class="d3d-pill" data-d3d-cam="yamuna">Yamuna &amp; Red Fort</button>
+              <button type="button" class="d3d-pill" data-d3d-cam="ridge">Aravalli Ridge</button>
+              <button type="button" class="d3d-pill" data-d3d-cam="najafgarh">Najafgarh</button>
+              <button type="button" class="d3d-pill" data-d3d-cam="bawana">Bawana</button>
+              <button type="button" class="d3d-pill" id="d3dOrbitBtn">↻ Auto-Orbit</button>
+            </div>
+
+            <div class="d3d-group" role="group" aria-label="3D simulation layers">
+              <span class="mono-label">LAYERS</span>
+              <button type="button" class="d3d-toggle active" id="d3dToggleBuildings">3D Buildings</button>
+              <button type="button" class="d3d-toggle active" id="d3dToggleLabels">Area &amp; Street Names</button>
+              <button type="button" class="d3d-toggle active" id="d3dToggleAgents">3D Traffic, Birds &amp; People</button>
+              <button type="button" class="d3d-toggle active" id="d3dToggleMetro">Metro</button>
+              <button type="button" class="d3d-toggle" id="d3dToggleSeismic">Seismic Zone IV</button>
+              <button type="button" class="d3d-toggle" id="d3dTogglePop">Pop. Density</button>
+            </div>
+          </div>
+
+          <!-- 3D MAP STAGE -->
+          <div class="d3d-stage">
+            <div id="delhiMapCanvas" class="d3d-canvas" aria-label="Interactive 3D map of Delhi from 1930 to 2026"></div>
+
+            <!-- TOP-LEFT LIVE ERA TELEMETRY HUD -->
+            <div class="d3d-hud-left">
+              <div class="d3d-year-row">
+                <strong id="d3dYearBadge">2026</strong>
+                <span class="d3d-era-tag" id="d3dEraName">NCR Megacity &amp; Live Grid</span>
+              </div>
+              <div class="d3d-stats-grid">
+                <div><span>Population</span><strong id="d3dPopVal">34.6M</strong></div>
+                <div><span>Urban Span</span><strong id="d3dSpanVal">~48 km</strong></div>
+                <div><span>Aravalli Cover</span><strong id="d3dForestVal">24%</strong></div>
+                <div><span>Est. Haze / AQI</span><strong id="d3dAqiVal">285 AQI</strong></div>
+                <div><span>Seismic Hazard</span><strong id="d3dSeismicVal">Zone IV · 0.24g</strong></div>
+                <div><span>Local Soil</span><strong id="d3dSoilVal">Alluvial Basin</strong></div>
+              </div>
+            </div>
+
+            <!-- TOP-RIGHT 2026 TRAFFIC SITUATION PANEL (ONLY ACTIVE IN 2026) -->
+            <div class="d3d-traffic-hud" id="d3dTrafficHud">
+              <div class="d3d-traffic-head">
+                <span class="live-pulse"></span>
+                <span class="mono-label">2026 TRAFFIC SITUATION</span>
+                <strong id="d3dTrafficStatus">Evening Peak</strong>
+              </div>
+              <div class="d3d-traffic-modes" role="group" aria-label="2026 traffic condition">
+                <button type="button" class="d3d-tbtn active" data-tmode="live">Live IST</button>
+                <button type="button" class="d3d-tbtn" data-tmode="morning">9 AM Rush</button>
+                <button type="button" class="d3d-tbtn" data-tmode="evening">6 PM Peak</button>
+                <button type="button" class="d3d-tbtn" data-tmode="night">Night Free</button>
+              </div>
+              <div class="d3d-traffic-meta mono-label" id="d3dTrafficMeta">
+                Corridors: ITO · Dhaula Kuan · NH-48 · Ashram
+              </div>
+            </div>
+
+            <!-- BUILDING FLOOR & WINDOW INSPECTOR (APPEARS ON BUILDING CLICK) -->
+            <div class="d3d-bldg-card hidden" id="d3dBldgCard" role="region" aria-label="Selected building details">
+              <div class="d3d-bldg-head">
+                <div>
+                  <span class="mono-label accent-text">3D BUILDING INSPECTOR</span>
+                  <h4 id="d3dBldgName">Selected Structure</h4>
+                </div>
+                <button type="button" class="d3d-bldg-close" id="d3dBldgClose" aria-label="Close building inspector">✕</button>
+              </div>
+              <div class="d3d-bldg-sub" id="d3dBldgSub">Connaught Place · New Delhi</div>
+              <div class="d3d-bldg-metrics">
+                <div><span>Height</span><strong id="d3dBldgHeight">—</strong></div>
+                <div><span>Floors</span><strong id="d3dBldgFloors">—</strong></div>
+                <div><span>Windows / Flr</span><strong id="d3dBldgWinFloor">—</strong></div>
+                <div><span>Total Panes</span><strong id="d3dBldgWinTotal">—</strong></div>
+                <div><span>Seismic Zone</span><strong id="d3dBldgSeismic">Zone IV · 0.24g</strong></div>
+                <div><span>Soil Risk</span><strong id="d3dBldgSoil">Alluvial</strong></div>
+              </div>
+              <div class="d3d-bldg-note mono-label" id="d3dBldgNote">Modeled floor-by-floor from OSM footprint</div>
+              <div class="d3d-bldg-actions">
+                <button type="button" class="d3d-pill active" id="d3dBldgOrbitBtn">↻ Orbit</button>
+                <button type="button" class="d3d-pill" id="d3dBldgSwayBtn">〰 Zone IV Sway</button>
+                <button type="button" class="d3d-pill" id="d3dBldgResetBtn">← City</button>
+              </div>
+            </div>
+
+            <!-- BOTTOM-LEFT CAMERA HINT -->
+            <div class="d3d-cam-hint mono-label">
+              Click Building: Floors &amp; Windows · Right-Drag: 3D Orbit
+            </div>
+          </div>
+
+          <!-- TIMELINE SCRUBBER (1930 -> 2026) -->
+          <div class="d3d-timeline">
+            <div class="d3d-play-wrap">
+              <button type="button" class="btn btn-accent btn-sm" id="d3dPlayBtn">▶ Play 1930→2026</button>
+              <span class="mono-label" id="d3dPlayYearLabel">YEAR // 2026</span>
+            </div>
+
+            <div class="d3d-slider-wrap">
+              <input type="range" id="d3dYearSlider" min="1930" max="2026" step="1" value="2026" aria-label="Select year from 1930 to 2026" />
+              <div class="d3d-era-chips" id="d3dEraChips">
+                <button type="button" data-year="1930">1930</button>
+                <button type="button" data-year="1951">1951</button>
+                <button type="button" data-year="1971">1971</button>
+                <button type="button" data-year="1991">1991</button>
+                <button type="button" data-year="2005">2005</button>
+                <button type="button" data-year="2015">2015</button>
+                <button type="button" class="active" data-year="2026">2026</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ERA DETAILS CARDS (BUILDINGS · MOUNTAINS/RIVER · POPULATION/TRAFFIC) -->
+          <div class="d3d-notes-grid">
+            <div class="d3d-note-card">
+              <span class="mono-label accent-text">01 // BUILDINGS &amp; SKYLINE</span>
+              <p id="d3dNoteBuildings">Dense multi-core NCR skyline across Connaught Place, Noida, Gurugram, Dwarka &amp; Rohini with full 3D OpenStreetMap heights.</p>
+            </div>
+            <div class="d3d-note-card">
+              <span class="mono-label accent-text">02 // ARAVALLI RIDGE &amp; YAMUNA</span>
+              <p id="d3dNoteGeo">Channelized Yamuna embankment crossed by 15+ bridges; fragmented Aravalli Ridge green belt with heightened urban heat island &amp; winter haze.</p>
+            </div>
+            <div class="d3d-note-card">
+              <span class="mono-label accent-text">03 // POPULATION &amp; 3D MOBILITY</span>
+              <p id="d3dNoteMob">~34.6M NCR metro population, active multi-line Delhi Metro trains, dense Connaught Place &amp; Chandni Chowk footfall, and live-clock 2026 arterial traffic.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -907,7 +1064,7 @@
     </div>
 
     <div class="rk-rag-telemetry mono-label" id="rkRagTelemetry" data-mode="lexical">
-      ENGINE: BM25 + Concept Graph · 12 chunks · $0 local
+      ENGINE: BM25 + Concept Graph · 13 chunks · $0 local
     </div>
 
     <div class="rk-chat-messages" id="rkChatMessages" aria-live="polite"></div>
@@ -923,7 +1080,10 @@
     </form>
   </aside>
 
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="app.js"></script>
+  <script src="delhi-3d.js"></script>
   <script src="ai-copilot.js"></script>
 </body>
 </html>

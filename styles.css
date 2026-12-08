@@ -2814,3 +2814,414 @@ html[data-lens="endurance"] [data-focus="endurance"] {
     bottom: 14px;
   }
 }
+
+/* ==========================================================================
+   DELHI 3D SPATIAL SIMULATION (1930 -> 2026)
+   ========================================================================== */
+.d3d-shell {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.d3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.d3d-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.d3d-group > .mono-label {
+  margin-right: 4px;
+  font-size: 10px;
+}
+
+.d3d-pill,
+.d3d-toggle {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.d3d-pill:hover,
+.d3d-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.d3d-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.d3d-toggle.active {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.d3d-stage {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: #07090e;
+  overflow: hidden;
+}
+
+.d3d-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.d3d-hud-left {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 10;
+  width: min(305px, calc(100% - 32px));
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 14, 20, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  color: #f4f1ea;
+  pointer-events: none;
+}
+
+.d3d-year-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+}
+
+.d3d-year-row strong {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 1;
+  color: #ff6b2c;
+}
+
+.d3d-era-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  text-align: right;
+}
+
+.d3d-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+
+.d3d-stats-grid span {
+  display: block;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.d3d-stats-grid strong {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: #ffffff;
+}
+
+.d3d-traffic-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+  width: min(295px, calc(100% - 32px));
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 14, 20, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 107, 44, 0.35);
+  color: #f4f1ea;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.d3d-traffic-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+
+.d3d-traffic-head .mono-label {
+  color: #cbd5e1;
+  font-size: 9.5px;
+}
+
+.d3d-traffic-head strong {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ff8c5a;
+}
+
+.d3d-traffic-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.d3d-tbtn {
+  padding: 5px 4px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.d3d-tbtn.active {
+  background: #ff6b2c;
+  border-color: #ff6b2c;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.d3d-traffic-meta {
+  font-size: 9.5px !important;
+  color: #94a3b8 !important;
+  letter-spacing: 0.04em !important;
+}
+
+.d3d-cam-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 10;
+  max-width: calc(100% - 465px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.8);
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  color: #cbd5e1 !important;
+  font-size: 10px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.d3d-bldg-card {
+  position: absolute;
+  left: 16px;
+  bottom: 52px;
+  z-index: 14;
+  width: min(315px, calc(100% - 32px));
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 14, 20, 0.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 107, 44, 0.45);
+  box-shadow: var(--shadow);
+  color: #f4f1ea;
+  animation: cardIn 0.25s ease backwards;
+}
+.d3d-bldg-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.d3d-bldg-head h4 {
+  margin: 3px 0 2px;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+.d3d-bldg-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.d3d-bldg-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+.d3d-bldg-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(244, 241, 234, 0.12);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+  margin-bottom: 8px;
+}
+.d3d-bldg-metrics span {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+}
+.d3d-bldg-metrics strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #ffffff;
+}
+.d3d-bldg-note {
+  font-size: 9.5px !important;
+  color: #7dd3fc !important;
+  margin-bottom: 9px;
+}
+.d3d-bldg-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.d3d-timeline {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.d3d-play-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.d3d-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.d3d-slider-wrap input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.d3d-era-chips {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.d3d-era-chips button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.d3d-era-chips button.active,
+.d3d-era-chips button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.d3d-era-chips button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.d3d-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.d3d-note-card {
+  padding: 16px 18px;
+  background: var(--surface);
+}
+
+.d3d-note-card p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.maplibregl-ctrl-bottom-right {
+  bottom: 10px !important;
+  right: 10px !important;
+}
+
+@media (max-width: 900px) {
+  .d3d-stage {
+    height: 460px;
+  }
+  .d3d-timeline {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .d3d-notes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .d3d-stage {
+    height: 420px;
+  }
+  .d3d-hud-left {
+    width: calc(100% - 24px);
+    top: 12px;
+    left: 12px;
+    padding: 10px 12px;
+  }
+  .d3d-traffic-hud {
+    top: auto;
+    bottom: 42px;
+    right: 12px;
+    width: calc(100% - 24px);
+    padding: 10px 12px;
+  }
+  .d3d-cam-hint {
+    display: none;
+  }
+}
