@@ -538,6 +538,7 @@
 
     <!-- SECTION 06: SMART COLLABORATION CONCIERGE -->
     <section class="section" id="connect">
+      <span id="contact" class="anchor-alias" aria-hidden="true"></span>
       <div class="container">
         <div class="section-header">
           <div>
@@ -869,6 +870,60 @@
     </div>
   </div>
 
+  <!-- FLOATING AI COPILOT (BOTTOM-RIGHT, 100% CLIENT-SIDE HYBRID RAG) -->
+  <div class="rk-chat-peek hidden" id="rkChatPeek" role="status" aria-live="polite">
+    <button type="button" class="rk-peek-body" id="rkPeekOpen">
+      <span class="live-pulse"></span>
+      <span><strong>Rohit AI Copilot</strong> · Ask about resume or any AI solution →</span>
+    </button>
+    <button type="button" class="rk-peek-close" id="rkPeekClose" aria-label="Dismiss AI greeting">✕</button>
+  </div>
+
+  <button type="button" class="rk-chat-launcher" id="rkChatLauncher" aria-expanded="false" aria-controls="rkChatPanel" aria-label="Open Rohit AI Copilot">
+    <span class="live-pulse"></span>
+    <span class="rk-launcher-text">
+      <strong>AI Copilot</strong>
+      <small>RAG · $0 Local</small>
+    </span>
+  </button>
+
+  <aside class="rk-chat-panel hidden" id="rkChatPanel" role="dialog" aria-label="Rohit Kankhedia AI Copilot">
+    <div class="rk-chat-head">
+      <div class="rk-chat-id">
+        <span class="rk-chat-avatar" aria-hidden="true">RK</span>
+        <div>
+          <div class="rk-chat-title-row">
+            <strong>Rohit AI Copilot</strong>
+            <span class="rk-free-badge">$0 · NO API</span>
+          </div>
+          <span class="rk-chat-sub">Resume Q&amp;A · AI Solution Architect</span>
+        </div>
+      </div>
+      <div class="rk-chat-head-actions">
+        <button type="button" class="rk-neural-btn" id="rkNeuralToggle" title="Optional: Load in-browser ONNX vector embeddings (all-MiniLM-L6-v2)">⚡ Neural Vector</button>
+        <button type="button" class="rk-icon-btn" id="rkChatReset" title="New conversation" aria-label="Reset conversation">↺</button>
+        <button type="button" class="rk-icon-btn" id="rkChatMinimize" title="Minimize chatbot" aria-label="Minimize chatbot">—</button>
+      </div>
+    </div>
+
+    <div class="rk-rag-telemetry mono-label" id="rkRagTelemetry" data-mode="lexical">
+      ENGINE: BM25 + Concept Graph · 12 chunks · $0 local
+    </div>
+
+    <div class="rk-chat-messages" id="rkChatMessages" aria-live="polite"></div>
+
+    <form class="rk-chat-form" id="rkChatForm" autocomplete="off">
+      <input
+        type="text"
+        id="rkChatInput"
+        placeholder="Ask about Rohit's resume or any AI solution..."
+        aria-label="Ask Rohit AI Copilot"
+      />
+      <button type="submit" class="rk-send-btn" aria-label="Send message">↑</button>
+    </form>
+  </aside>
+
   <script src="app.js"></script>
+  <script src="ai-copilot.js"></script>
 </body>
 </html>

@@ -2323,5 +2323,494 @@ html[data-lens="endurance"] [data-focus="endurance"] {
     color: #000;
     padding: 24px;
   }
-  .no-print { display: none !important; }
+  .no-print,
+  .rk-chat-launcher,
+  .rk-chat-panel,
+  .rk-chat-peek { display: none !important; }
+}
+
+/* ==========================================================================
+   FLOATING AI COPILOT (BOTTOM-RIGHT · ZERO-COST HYBRID RAG)
+   ========================================================================== */
+.anchor-alias {
+  position: relative;
+  top: -84px;
+  display: block;
+  height: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.rk-chat-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 250;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 16px 11px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rk-chat-launcher:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.rk-launcher-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+.rk-launcher-text strong {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.rk-launcher-text small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.rk-chat-peek {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 250;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  animation: cardIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.rk-peek-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.rk-peek-close {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.rk-chat-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 255;
+  width: min(410px, calc(100vw - 24px));
+  height: min(575px, calc(100vh - 96px));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: cardIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.rk-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+.rk-chat-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.rk-chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.rk-chat-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.rk-chat-title-row strong {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.rk-free-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+}
+.rk-chat-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rk-chat-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.rk-neural-btn {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+.rk-neural-btn:hover {
+  border-color: var(--ice);
+  color: var(--text);
+}
+.rk-neural-btn.active {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  background: rgba(52, 211, 153, 0.1);
+}
+.rk-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.rk-icon-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.rk-rag-telemetry {
+  padding: 6px 14px;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rk-rag-telemetry[data-mode="neural"] {
+  color: var(--emerald);
+}
+.rk-rag-telemetry[data-mode="loading"] {
+  color: var(--ice);
+}
+
+.rk-chat-messages {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg);
+}
+
+.rk-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 92%;
+}
+.rk-msg-user {
+  align-self: flex-end;
+}
+.rk-msg-bot {
+  align-self: flex-start;
+}
+
+.rk-bubble {
+  padding: 11px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.rk-msg-user .rk-bubble {
+  background: var(--accent);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+.rk-msg-bot .rk-bubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.rk-bubble p {
+  margin: 0 0 8px;
+}
+.rk-bubble p:last-child {
+  margin-bottom: 0;
+}
+.rk-bubble ul {
+  margin: 6px 0 8px;
+  padding-left: 17px;
+}
+.rk-bubble li {
+  margin-bottom: 4px;
+}
+
+.rk-secondary-note {
+  margin-top: 8px !important;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.rk-arch-card {
+  margin: 10px 0 6px;
+  padding: 10px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+}
+.rk-arch-head {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 7px;
+}
+.rk-arch-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.rk-arch-row:last-child {
+  margin-bottom: 0;
+}
+.rk-arch-row span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+.rk-arch-row strong {
+  font-weight: 500;
+}
+
+.rk-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.rk-act-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.rk-act-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.rk-rag-meta {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rk-cite-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rk-cite-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ice);
+}
+.rk-cite-chip:hover {
+  border-color: var(--ice);
+}
+.rk-rag-stats {
+  font-size: 9.5px !important;
+  letter-spacing: 0.06em !important;
+  opacity: 0.8;
+}
+
+.rk-followup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.rk-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: left;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.rk-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.rk-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.rk-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: rkPulseDot 1s infinite ease-in-out;
+}
+.rk-typing span:nth-child(2) { animation-delay: 0.15s; }
+.rk-typing span:nth-child(3) { animation-delay: 0.3s; }
+.rk-typing em {
+  font-style: normal;
+  font-size: 10px !important;
+  margin-left: 4px;
+}
+@keyframes rkPulseDot {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.rk-stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 3px;
+  border-radius: 2px;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: rkCaretBlink 0.72s steps(1) infinite;
+}
+@keyframes rkCaretBlink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+.rk-fade-in {
+  animation: editorialIn 0.25s ease backwards;
+}
+
+.rk-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.rk-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+}
+.rk-chat-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.rk-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.rk-send-btn:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 640px) {
+  .rk-chat-panel {
+    right: 10px;
+    left: 10px;
+    bottom: 10px;
+    width: auto;
+    height: min(72vh, 540px);
+  }
+  .rk-chat-launcher {
+    right: 14px;
+    bottom: 14px;
+  }
 }

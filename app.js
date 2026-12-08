@@ -1342,4 +1342,35 @@
   if (urlTool && (urlTool === 'ats' || urlTool === 'rag' || urlTool === 'ride')) {
     openToolsModal(urlTool);
   }
+
+  /* ------------------------------------------------------------------------
+     PUBLIC BRIDGE FOR FLOATING AI COPILOT & #contact HASH ALIAS
+     ------------------------------------------------------------------------ */
+  window.RK_PORTFOLIO = {
+    openResume: function () { openCmdCenter('resume'); },
+    openAsk: function () { openCmdCenter('ask'); },
+    openMediaKit: function () { openCmdCenter('mediakit'); },
+    openBlueprint: function (id) { showBlueprint(id); },
+    openFieldNote: function (id) { showFieldNote(id); },
+    openTool: function (name) { openToolsModal(name); },
+    getLiveMetrics: function () {
+      return { videos: ytLive.videos, subs: ytLive.subs, views: ytLive.views };
+    },
+    prefillContact: function (opts) {
+      opts = opts || {};
+      if (opts.lane) selectConciergeLane(opts.lane);
+      var cNote = document.getElementById('cNote');
+      if (cNote && opts.note) cNote.value = opts.note;
+      updateBriefPreview();
+      var connectEl = document.getElementById('connect');
+      if (connectEl) connectEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  if (window.location.hash === '#contact') {
+    var connectSection = document.getElementById('connect');
+    if (connectSection) {
+      setTimeout(function () { connectSection.scrollIntoView({ behavior: 'smooth' }); }, 80);
+    }
+  }
 })();
